@@ -61,6 +61,7 @@ export const RESUME_PROFILE = {
   portfolioUrl: 'https://vish9454.github.io/resume/',
   githubUrl: 'https://github.com/Vish9454',
   githubRepoUrl: 'https://github.com/Vish9454/resume',
+  mergedRepoUrl: 'https://github.com/Vish9454/vishal_resume',
   githubEditIndexUrl: 'https://github.com/Vish9454/resume/edit/master/index.html',
   linkedinUrl: 'https://www.linkedin.com/in/vishal-singh-22011994/',
   pdfReferenceUrl: '/assets/aistudio/Vishal_Singh_latest_6536cb28.pdf',
@@ -84,28 +85,11 @@ export const RESUME_PROFILE = {
   ],
   activities: [
     'Member of winning company cricket team',
+    'Member of company athletics team',
     'Organizes team-building and technical knowledge-sharing sessions',
     'Delivers internal presentations and speeches',
   ],
 };
-
-export const CAREER_METRICS = [
-  {
-    value: '10+',
-    label: 'Years in Production',
-    sublabel: 'Software & Data Engineering',
-  },
-  {
-    value: '6',
-    label: 'Organizations',
-    sublabel: 'Banking & SaaS',
-  },
-  {
-    value: '3',
-    label: 'Global Banks',
-    sublabel: 'Citi · RBC · Bank of America',
-  },
-];
 
 export const EXPERIENCE_LIST: ExperienceItem[] = [
   {
@@ -241,8 +225,31 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: ['AWS (EC2, S3, CloudWatch, RDS, Boto3)', 'Azure', 'Docker', 'CI/CD', 'CircleCI', 'Git', 'GitLab', 'Bitbucket', 'Linux (Ubuntu, CentOS, RHEL, Fedora)'],
   },
   {
-    title: 'Testing, Observability & Integrations',
-    items: ['Pytest', 'Mocker', 'TDD', 'QzFit', 'Sonar', 'Sentry', 'Datadog', 'Zabbix', 'Jira', 'Swagger', 'Postman', 'Stripe', 'SendGrid', 'Twilio', 'PyFCM', 'Salesforce', 'Zendesk', 'Zoho', 'LeadSquared'],
+    title: 'Testing, Observability & Platforms',
+    items: [
+      'Pytest',
+      'Mocker',
+      'TDD',
+      'QzFit',
+      'QzDev',
+      'Bob Monitor',
+      'Hugs Monitor',
+      'Sonar',
+      'Sentry',
+      'Datadog',
+      'Zabbix',
+      'Jira',
+      'Swagger',
+      'Postman',
+      'Stripe',
+      'SendGrid',
+      'Twilio',
+      'PyFCM',
+      'Salesforce',
+      'Zendesk',
+      'Zoho',
+      'LeadSquared',
+    ],
   },
 ];
 

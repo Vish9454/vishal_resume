@@ -215,7 +215,7 @@ export default function App() {
           <section className="relative flex min-h-[580px] items-center justify-center overflow-hidden bg-[#0B1622] px-6 pt-20 pb-16 text-center text-white md:min-h-[640px]">
             {!heroImgError ? (
               <img
-                src="/assets/hero-area.jpg"
+                src={`${import.meta.env.BASE_URL}assets/hero-area.jpg`}
                 alt=""
                 aria-hidden="true"
                 referrerPolicy="no-referrer"
@@ -308,7 +308,7 @@ export default function App() {
                   <div className="h-48 w-48 overflow-hidden rounded-full border-4 border-white bg-[#F8FAFC] shadow-md ring-1 ring-[#E2E8F0] sm:h-56 sm:w-56">
                     {!profileImgError ? (
                       <img
-                        src={RESUME_PROFILE.photoUrl}
+                        src={`${import.meta.env.BASE_URL}assets/vishal.jpg`}
                         alt={RESUME_PROFILE.name}
                         referrerPolicy="no-referrer"
                         onError={() => setProfileImgError(true)}
@@ -672,12 +672,20 @@ export default function App() {
             </span>
             <div className="flex flex-wrap items-center gap-5">
               <a
+                href={RESUME_PROFILE.mergedRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#38BDF8]"
+              >
+                vishal_resume
+              </a>
+              <a
                 href={RESUME_PROFILE.githubRepoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-[#38BDF8]"
               >
-                GitHub Repo
+                Legacy Repo
               </a>
               <a
                 href={RESUME_PROFILE.portfolioUrl}
@@ -688,7 +696,7 @@ export default function App() {
                 Live Site
               </a>
               <a
-                href={RESUME_PROFILE.pdfReferenceUrl}
+                href={`${import.meta.env.BASE_URL}assets/aistudio/Vishal_Singh_latest_6536cb28.pdf`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-[#38BDF8]"

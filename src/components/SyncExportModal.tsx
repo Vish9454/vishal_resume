@@ -358,7 +358,7 @@ export function SyncExportModal({
                     Print / Save as PDF
                   </button>
                   <a
-                    href={RESUME_PROFILE.pdfReferenceUrl}
+                    href={`${import.meta.env.BASE_URL}assets/aistudio/Vishal_Singh_latest_6536cb28.pdf`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:underline whitespace-nowrap shrink-0"
