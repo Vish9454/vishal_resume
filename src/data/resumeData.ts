@@ -277,15 +277,15 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     source: 'pdf',
   },
   {
+    name: 'Deep Learning ML',
+    issuer: 'Coursera',
+    url: 'https://coursera.org/share/3077a958b960370a52f1ca5926b2b74c',
+    source: 'github',
+  },
+  {
     name: 'Pandas Learning Certification',
     issuer: 'Udemy',
     url: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-49f7178e-a219-45d4-a1dc-cecade9ead09.pdf',
-    source: 'pdf',
-  },
-  {
-    name: 'Problem Solving Certificate',
-    issuer: 'HackerRank',
-    url: 'https://www.hackerrank.com/certificates/cc2aeac4906a',
     source: 'pdf',
   },
   {
@@ -293,7 +293,6 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     issuer: 'Skillsoft',
     url: 'https://skillsoft.digitalbadges.skillsoft.com/faf82aa9-bf9a-4b9a-4b23-85c7-1d2c0952e4ae',
     source: 'pdf',
-    note: 'PDF badge ID (old GitHub site referenced 168312f3-f828-4130-a5b6-a68a2777fcc2)',
   },
   {
     name: 'Python Certificate',
@@ -302,10 +301,10 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     source: 'github',
   },
   {
-    name: 'Deep Learning ML',
-    issuer: 'Coursera',
-    url: 'https://coursera.org/share/3077a958b960370a52f1ca5926b2b74c',
-    source: 'github',
+    name: 'Problem Solving Certificate',
+    issuer: 'HackerRank',
+    url: 'https://www.hackerrank.com/certificates/cc2aeac4906a',
+    source: 'pdf',
   },
 ];
 

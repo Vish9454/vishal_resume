@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
-  Briefcase,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Code2,
+  Compass,
   GraduationCap,
   Linkedin,
   Mail,
@@ -18,15 +18,13 @@ import {
   EDUCATION_LIST,
   EXPERIENCE_LIST,
   ExportOptions,
-  GITHUB_SKILLSOFT_URL,
   RESUME_PROFILE,
   SKILL_GROUPS,
 } from './data/resumeData';
 import { CompanyLogo } from './components/CompanyLogo';
 import { PrintableResume } from './components/PrintableResume';
-import { SyncExportModal } from './components/SyncExportModal';
 
-const DEFAULT_OPTIONS: ExportOptions = {
+const PRINT_OPTIONS: ExportOptions = {
   includePhone: true,
   includeSchoolGrades: true,
   includeExtraGithubCerts: true,
@@ -49,9 +47,6 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [heroImgError, setHeroImgError] = useState(false);
   const [profileImgError, setProfileImgError] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalTab, setModalTab] = useState<'github' | 'pdf' | 'changelog'>('github');
-  const [exportOptions, setExportOptions] = useState<ExportOptions>(DEFAULT_OPTIONS);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 56);
@@ -61,23 +56,6 @@ export default function App() {
   }, []);
 
   const activeRole = EXPERIENCE_LIST[activeRoleIdx];
-
-  const visibleCertifications = useMemo(() => {
-    return CERTIFICATIONS_LIST.filter(
-      (c) => c.source === 'pdf' || exportOptions.includeExtraGithubCerts
-    ).map((c) => {
-      if (c.issuer === 'Skillsoft' && !exportOptions.usePdfSkillsoftBadge) {
-        return { ...c, url: GITHUB_SKILLSOFT_URL };
-      }
-      return c;
-    });
-  }, [exportOptions.includeExtraGithubCerts, exportOptions.usePdfSkillsoftBadge]);
-
-  const openModal = (tab: 'github' | 'pdf' | 'changelog') => {
-    setModalTab(tab);
-    setModalOpen(true);
-    setMobileMenuOpen(false);
-  };
 
   const handlePrevRole = () => {
     setActiveRoleIdx((i) => (i - 1 + EXPERIENCE_LIST.length) % EXPERIENCE_LIST.length);
@@ -89,20 +67,16 @@ export default function App() {
 
   const profileRows = [
     { label: 'Name', value: RESUME_PROFILE.name },
-    { label: 'Experience', value: exportOptions.experienceLabel },
+    { label: 'Experience', value: PRINT_OPTIONS.experienceLabel },
     { label: 'Company', value: `${RESUME_PROFILE.company}, Pune` },
     { label: 'Designation', value: RESUME_PROFILE.title },
     { label: 'Location', value: RESUME_PROFILE.location },
     { label: 'E-mail', value: RESUME_PROFILE.email, href: `mailto:${RESUME_PROFILE.email}` },
-    ...(exportOptions.includePhone
-      ? [
-          {
-            label: 'Phone',
-            value: RESUME_PROFILE.phone,
-            href: `tel:${RESUME_PROFILE.phone.replace(/\s+/g, '')}`,
-          },
-        ]
-      : []),
+    {
+      label: 'Phone',
+      value: RESUME_PROFILE.phone,
+      href: `tel:${RESUME_PROFILE.phone.replace(/\s+/g, '')}`,
+    },
   ];
 
   return (
@@ -152,27 +126,22 @@ export default function App() {
                 href="#credentials"
                 className="whitespace-nowrap shrink-0 transition-colors hover:text-[#00B4D9] hover:underline hover:underline-offset-4"
               >
-                Credentials
+                Certifications
+              </a>
+              <a
+                href="#education"
+                className="whitespace-nowrap shrink-0 transition-colors hover:text-[#00B4D9] hover:underline hover:underline-offset-4"
+              >
+                Education
               </a>
             </nav>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => openModal('github')}
-                className={`hidden rounded-lg px-4 py-2 text-xs font-semibold transition-colors md:inline-flex whitespace-nowrap shrink-0 ${
-                  scrolled
-                    ? 'bg-[#0891B2] text-white hover:bg-[#0E7490]'
-                    : 'bg-[#00B4D9] text-[#04141D] hover:bg-[#22D3EE]'
-                }`}
-              >
-                Sync &amp; Export
-              </button>
+            <div className="flex items-center md:hidden shrink-0">
               <button
                 type="button"
                 aria-label="Toggle navigation menu"
                 onClick={() => setMobileMenuOpen((v) => !v)}
-                className={`flex h-11 w-11 items-center justify-center rounded-lg border md:hidden ${
+                className={`flex h-11 w-11 items-center justify-center rounded-lg border ${
                   scrolled
                     ? 'border-[#CBD5E1] bg-white text-[#0F172A]'
                     : 'border-white/30 bg-white/10 text-white'
@@ -196,23 +165,19 @@ export default function App() {
                   Skills
                 </a>
                 <a href="#credentials" onClick={() => setMobileMenuOpen(false)} className="py-2">
-                  Credentials
+                  Certifications
                 </a>
-                <button
-                  type="button"
-                  onClick={() => openModal('github')}
-                  className="mt-2 min-h-[44px] rounded-lg bg-[#0891B2] px-4 py-2.5 text-sm font-semibold text-white"
-                >
-                  Sync &amp; Export
-                </button>
+                <a href="#education" onClick={() => setMobileMenuOpen(false)} className="py-2">
+                  Education
+                </a>
               </div>
             </div>
           )}
         </header>
 
         <main id="top">
-          {/* Full-Bleed Creative Hero Banner (preserving original repo hero-area.jpg + script intro + cyan personality) */}
-          <section className="relative flex min-h-[580px] items-center justify-center overflow-hidden bg-[#0B1622] px-6 pt-20 pb-16 text-center text-white md:min-h-[640px]">
+          {/* Full-Bleed Hero Banner */}
+          <section className="relative flex min-h-[560px] items-center justify-center overflow-hidden bg-[#0B1622] px-6 pt-20 pb-16 text-center text-white md:min-h-[620px]">
             {!heroImgError ? (
               <img
                 src={`${import.meta.env.BASE_URL}assets/hero-area.jpg`}
@@ -244,7 +209,6 @@ export default function App() {
                 {RESUME_PROFILE.title} · {RESUME_PROFILE.company}
               </p>
 
-              {/* Vibrant circular social icon row (replaces Facebook with GitHub, fixes mailto!) */}
               <div className="mt-8 flex items-center justify-center gap-4">
                 <a
                   href={RESUME_PROFILE.linkedinUrl}
@@ -283,11 +247,10 @@ export default function App() {
             </a>
           </section>
 
-          {/* About / Profile Split Section */}
+          {/* 1. About / Profile Section */}
           <section id="about" className="bg-white py-16 md:py-20">
             <div className="mx-auto max-w-6xl px-6">
               <div className="grid grid-cols-1 items-stretch gap-10 md:grid-cols-[300px_1fr] lg:grid-cols-[340px_1fr] md:gap-12">
-                {/* Left: Full-height portrait synced with Hello All! section */}
                 <div className="flex flex-col">
                   <div className="h-80 w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 shadow-sm md:h-full md:min-h-[420px]">
                     {!profileImgError ? (
@@ -306,13 +269,12 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Right: Hello All! Bio + Profile Details */}
                 <div>
                   <h2 className="text-3xl font-bold tracking-tight text-[#0F172A]">
                     Hello All!
                   </h2>
                   <div className="mt-4 max-w-[70ch] space-y-3 text-[15.5px] leading-[1.72] text-[#475569]">
-                    {RESUME_PROFILE.summaryParagraphs(exportOptions.experienceLabel).map(
+                    {RESUME_PROFILE.summaryParagraphs(PRINT_OPTIONS.experienceLabel).map(
                       (para, idx) => (
                         <p key={idx}>{para}</p>
                       )
@@ -348,7 +310,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* Signature Interactive Tabbed Experience Section (upgraded version of original company tabs!) */}
+          {/* 2. Interactive Tabbed Experience Section */}
           <section
             id="experience"
             className="border-t border-b border-[#E2E8F0] bg-[#F1F5F9]/75 py-16 md:py-20"
@@ -360,12 +322,11 @@ export default function App() {
                 </h2>
                 <div className="mx-auto mt-3 h-[3px] w-14 rounded-full bg-[#00B4D9]" />
                 <p className="mt-3 text-sm text-[#475569]">
-                  Select a company tab or use the arrows to browse all 6 roles synced from your PDF.
+                  Select a company tab or use the arrows to browse all 6 roles.
                 </p>
               </div>
 
               <div className="mt-10 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
-                {/* Tab Bar Header matching original creative card-tab feel */}
                 <div className="flex items-center justify-between gap-2 bg-[#00B4D9] px-2 text-white">
                   <button
                     type="button"
@@ -418,7 +379,6 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Active Role Content Panel */}
                 <div
                   key={activeRole.id}
                   role="tabpanel"
@@ -464,169 +424,150 @@ export default function App() {
             </div>
           </section>
 
-          {/* Iconic Two-Column Visual Timeline (Education, Skills, Focus Areas, Credentials) */}
+          {/* 3. Technical Skills — Symmetric 3×2 Grid */}
           <section id="skills" className="bg-white py-16 md:py-20">
             <div className="mx-auto max-w-6xl px-6">
-              <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
-                {/* Left Timeline Column: Education + Focus + Activities */}
-                <div className="space-y-12">
-                  <div>
-                    <div className="mb-6 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00B4D9] text-white shadow-sm">
-                        <GraduationCap className="h-5 w-5" />
-                      </div>
-                      <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
-                        Education
-                      </h2>
-                    </div>
+              <div className="mb-10 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00B4D9] text-white shadow-sm">
+                  <Code2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] md:text-3xl">
+                    Technical Skills
+                  </h2>
+                </div>
+              </div>
 
-                    <div className="relative space-y-5 pl-7 before:absolute before:top-2 before:bottom-2 before:left-[19px] before:w-[2px] before:bg-[#E2E8F0]">
-                      {EDUCATION_LIST.map((ed) => (
-                        <div key={ed.degree} className="relative">
-                          <span
-                            aria-hidden="true"
-                            className="absolute top-5 -left-[13px] h-3 w-3 rounded-full border-2 border-[#00B4D9] bg-white"
-                          />
-                          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-                            <h3 className="text-base font-semibold text-[#0F172A]">
-                              {ed.degree}
-                            </h3>
-                            <p className="mt-1 font-mono text-xs font-medium text-[#0891B2] tabular-nums">
-                              {ed.period}
-                            </p>
-                            <p className="mt-1.5 text-sm text-[#475569]">
-                              {ed.institution}
-                            </p>
-                            <p className="mt-0.5 text-xs text-[#64748B]">
-                              {ed.detail}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-bold tracking-tight text-[#0F172A]">
-                      Areas of Focus
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {SKILL_GROUPS.map((group) => (
+                  <div
+                    key={group.title}
+                    className="flex h-full flex-col rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6"
+                  >
+                    <h3 className="text-sm font-bold text-[#0F172A]">
+                      {group.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-7 text-[#475569]">
-                      {RESUME_PROFILE.areasOfFocus.join(' · ')}
+                    <p className="mt-2.5 text-sm leading-7 text-[#475569]">
+                      {group.items.join(' · ')}
                     </p>
                   </div>
-
-                  <div>
-                    <h3 className="text-xl font-bold tracking-tight text-[#0F172A]">
-                      Leadership &amp; Activities
-                    </h3>
-                    <p className="mt-3 text-sm leading-7 text-[#475569]">
-                      {RESUME_PROFILE.activities.join(' · ')}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Right Timeline Column: Complete ATS Technical Skills + Certifications */}
-                <div className="space-y-12">
-                  <div>
-                    <div className="mb-6 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00B4D9] text-white shadow-sm">
-                        <Code2 className="h-5 w-5" />
-                      </div>
-                      <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
-                        Technical Skills
-                      </h2>
-                    </div>
-
-                    <div className="relative space-y-4 pl-7 before:absolute before:top-2 before:bottom-2 before:left-[19px] before:w-[2px] before:bg-[#E2E8F0]">
-                      {SKILL_GROUPS.map((group) => (
-                        <div key={group.title} className="relative">
-                          <span
-                            aria-hidden="true"
-                            className="absolute top-5 -left-[13px] h-3 w-3 rounded-full border-2 border-[#00B4D9] bg-white"
-                          />
-                          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-                            <h3 className="text-sm font-bold text-[#0F172A]">
-                              {group.title}
-                            </h3>
-                            <p className="mt-2 text-sm leading-6 text-[#475569]">
-                              {group.items.join(' · ')}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div id="credentials">
-                    <div className="mb-6 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00B4D9] text-white shadow-sm">
-                        <Award className="h-5 w-5" />
-                      </div>
-                      <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
-                        Certifications
-                      </h2>
-                    </div>
-
-                    <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
-                      {visibleCertifications.map((cert) => (
-                        <li key={`${cert.issuer}-${cert.name}`}>
-                          <a
-                            href={cert.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white"
-                          >
-                            <div>
-                              <p className="text-sm font-semibold text-[#0F172A] group-hover:text-[#0891B2]">
-                                {cert.name}
-                              </p>
-                              <p className="mt-0.5 text-xs text-[#64748B]">
-                                {cert.issuer}
-                                {cert.source === 'github' ? ' · From GitHub repo' : ''}
-                              </p>
-                            </div>
-                            <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#0891B2]" />
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </section>
 
-          {/* Compact GitHub Sync Callout Band */}
-          <section className="border-t border-[#E2E8F0] bg-[#0B1622] py-14 text-white">
-            <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#00B4D9]/20 text-[#38BDF8]">
-                  <Briefcase className="h-5 w-5" />
+          {/* 4. Certifications — Priority-Ordered Symmetric 2×3 Grid */}
+          <section
+            id="credentials"
+            className="border-t border-b border-[#E2E8F0] bg-[#F1F5F9]/75 py-16 md:py-20"
+          >
+            <div className="mx-auto max-w-6xl px-6">
+              <div className="mb-10 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00B4D9] text-white shadow-sm">
+                  <Award className="h-5 w-5" />
                 </div>
-                <div>
-                  <h2 className="text-xl font-bold tracking-tight text-white">
-                    Ready to push to Vish9454/resume
-                  </h2>
-                  <p className="mt-1 max-w-xl text-sm text-white/70">
-                    Export a single-file <code className="font-mono text-white">index.html</code> that keeps your hero banner, portrait, interactive company tabs, and timeline—without the old jQuery bugs or broken links.
-                  </p>
-                </div>
+                <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] md:text-3xl">
+                  Certifications
+                </h2>
               </div>
-              <div className="flex flex-wrap gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => openModal('github')}
-                  className="inline-flex min-h-[42px] items-center rounded-lg bg-[#00B4D9] px-5 py-2 text-sm font-semibold text-[#04141D] transition-colors hover:bg-[#22D3EE] whitespace-nowrap shrink-0"
-                >
-                  Copy / Download HTML
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openModal('pdf')}
-                  className="inline-flex min-h-[42px] items-center rounded-lg border border-white/25 bg-white/10 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap shrink-0"
-                >
-                  Print PDF
-                </button>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {CERTIFICATIONS_LIST.map((cert) => (
+                  <a
+                    key={`${cert.issuer}-${cert.name}`}
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white px-6 py-5 transition-colors hover:border-[#00B4D9]"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-[#0F172A] transition-colors group-hover:text-[#0891B2]">
+                        {cert.name}
+                      </p>
+                      <p className="mt-1 text-xs text-[#64748B]">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#0891B2]" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 5. Education & Beyond Work — Balanced 2-Column Row */}
+          <section id="education" className="bg-white py-16 md:py-20">
+            <div className="mx-auto max-w-6xl px-6">
+              <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
+                {/* Left: Education Timeline */}
+                <div className="flex flex-col">
+                  <div className="mb-6 flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00B4D9] text-white shadow-sm">
+                      <GraduationCap className="h-5 w-5" />
+                    </div>
+                    <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
+                      Education
+                    </h2>
+                  </div>
+
+                  <div className="relative flex flex-1 flex-col justify-between gap-4 pl-7 before:absolute before:top-2 before:bottom-2 before:left-[19px] before:w-[2px] before:bg-[#E2E8F0]">
+                    {EDUCATION_LIST.map((ed) => (
+                      <div key={ed.degree} className="relative flex-1">
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-6 -left-[13px] h-3 w-3 rounded-full border-2 border-[#00B4D9] bg-white"
+                        />
+                        <div className="h-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                          <h3 className="text-base font-semibold text-[#0F172A]">
+                            {ed.degree}
+                          </h3>
+                          <p className="mt-1 font-mono text-xs font-medium text-[#0891B2] tabular-nums">
+                            {ed.period}
+                          </p>
+                          <p className="mt-1.5 text-sm text-[#475569]">
+                            {ed.institution}
+                          </p>
+                          <p className="mt-0.5 text-xs text-[#64748B]">
+                            {ed.detail}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right: Areas of Focus & Activities */}
+                <div className="flex flex-col">
+                  <div className="mb-6 flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00B4D9] text-white shadow-sm">
+                      <Compass className="h-5 w-5" />
+                    </div>
+                    <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
+                      Interests &amp; Activities
+                    </h2>
+                  </div>
+
+                  <div className="flex flex-1 flex-col gap-4">
+                    <div className="flex-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                      <h3 className="text-base font-semibold text-[#0F172A]">
+                        Areas of Focus
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-7 text-[#475569]">
+                        {RESUME_PROFILE.areasOfFocus.join(' · ')}
+                      </p>
+                    </div>
+                    <div className="flex-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                      <h3 className="text-base font-semibold text-[#0F172A]">
+                        Cocurricular Activities
+                      </h3>
+                      <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#475569]">
+                        {RESUME_PROFILE.activities.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -635,62 +576,37 @@ export default function App() {
         <footer className="bg-[#07111C] text-xs text-white/60">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-6 py-7 sm:flex-row sm:items-center">
             <span>
-              © {new Date().getFullYear()} {RESUME_PROFILE.name} · {RESUME_PROFILE.cityShort}
+              © {new Date().getFullYear()} {RESUME_PROFILE.name} · {RESUME_PROFILE.location}
             </span>
             <div className="flex flex-wrap items-center gap-5">
               <a
-                href={RESUME_PROFILE.mergedRepoUrl}
+                href={RESUME_PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-[#38BDF8]"
               >
-                vishal_resume
+                LinkedIn
               </a>
               <a
-                href={RESUME_PROFILE.githubRepoUrl}
+                href={RESUME_PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-[#38BDF8]"
               >
-                Legacy Repo
+                GitHub
               </a>
               <a
-                href={RESUME_PROFILE.portfolioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${RESUME_PROFILE.email}`}
                 className="transition-colors hover:text-[#38BDF8]"
               >
-                Live Site
+                {RESUME_PROFILE.email}
               </a>
-              <a
-                href={`${import.meta.env.BASE_URL}assets/aistudio/Vishal_Singh_latest_6536cb28.pdf`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-[#38BDF8]"
-              >
-                Uploaded PDF
-              </a>
-              <button
-                type="button"
-                onClick={() => openModal('changelog')}
-                className="transition-colors hover:text-[#38BDF8]"
-              >
-                Sync Changelog
-              </button>
             </div>
           </div>
         </footer>
       </div>
 
-      <PrintableResume options={exportOptions} />
-
-      <SyncExportModal
-        isOpen={modalOpen}
-        initialTab={modalTab}
-        options={exportOptions}
-        onOptionsChange={setExportOptions}
-        onClose={() => setModalOpen(false)}
-      />
+      <PrintableResume options={PRINT_OPTIONS} />
     </>
   );
 }
