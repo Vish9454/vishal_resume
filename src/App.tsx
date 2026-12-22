@@ -272,22 +272,6 @@ export default function App() {
                   <Mail className="h-5 w-5" />
                 </a>
               </div>
-
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => openModal('github')}
-                  className="inline-flex min-h-[44px] items-center rounded-lg bg-[#00B4D9] px-6 py-2.5 text-sm font-semibold text-[#04141D] shadow-sm transition-colors hover:bg-[#22D3EE] whitespace-nowrap shrink-0"
-                >
-                  Get Synced index.html
-                </button>
-                <a
-                  href="#experience"
-                  className="inline-flex min-h-[44px] items-center rounded-lg border border-white/30 bg-white/10 px-6 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20 whitespace-nowrap shrink-0"
-                >
-                  Explore Experience
-                </a>
-              </div>
             </div>
 
             <a
@@ -302,20 +286,20 @@ export default function App() {
           {/* About / Profile Split Section */}
           <section id="about" className="bg-white py-16 md:py-20">
             <div className="mx-auto max-w-6xl px-6">
-              <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[256px_1fr] md:gap-12">
-                {/* Left: Circular Photo matched to summary height */}
-                <div className="flex flex-col items-center md:items-start md:pt-1">
-                  <div className="h-48 w-48 overflow-hidden rounded-full border-4 border-white bg-[#F8FAFC] shadow-md ring-1 ring-[#E2E8F0] sm:h-56 sm:w-56">
+              <div className="grid grid-cols-1 items-stretch gap-10 md:grid-cols-[300px_1fr] lg:grid-cols-[340px_1fr] md:gap-12">
+                {/* Left: Full-height portrait synced with Hello All! section */}
+                <div className="flex flex-col">
+                  <div className="h-80 w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 shadow-sm md:h-full md:min-h-[420px]">
                     {!profileImgError ? (
                       <img
                         src={`${import.meta.env.BASE_URL}assets/vishal.jpg`}
                         alt={RESUME_PROFILE.name}
                         referrerPolicy="no-referrer"
                         onError={() => setProfileImgError(true)}
-                        className="h-full w-full object-cover object-top"
+                        className="h-full w-full rounded-xl object-cover object-top"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-[#ECFEFF] text-4xl font-bold text-[#0891B2]">
+                      <div className="flex h-full w-full items-center justify-center rounded-xl bg-[#ECFEFF] text-5xl font-bold text-[#0891B2]">
                         VS
                       </div>
                     )}
@@ -359,23 +343,6 @@ export default function App() {
                       </div>
                     ))}
                   </dl>
-
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => openModal('pdf')}
-                      className="inline-flex min-h-[42px] items-center rounded-lg bg-[#0891B2] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0E7490] whitespace-nowrap shrink-0"
-                    >
-                      Print 2-Page ATS PDF
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openModal('changelog')}
-                      className="inline-flex min-h-[42px] items-center rounded-lg border border-[#CBD5E1] bg-white px-5 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#F8FAFC] whitespace-nowrap shrink-0"
-                    >
-                      Review Sync Changelog
-                    </button>
-                  </div>
                 </div>
               </div>
             </div>

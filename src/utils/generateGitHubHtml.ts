@@ -17,20 +17,20 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function getCompanyLogoSvg(companyId: string): string {
+function getCompanyLogoHtml(companyId: string): string {
   switch (companyId) {
     case 'citi-bank':
-      return `<svg viewBox="0 0 92 42" style="height:34px;width:auto;" role="img" aria-label="Citi Bank logo"><path d="M36 16 C44 6, 58 6, 66 16" fill="none" stroke="#D9272E" stroke-width="3.5" stroke-linecap="round"/><text x="46" y="36" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5" fill="#003B70">citi</text></svg>`;
+      return `<img src="assets/logos/citi.svg" alt="Citi Bank" style="height:36px;width:auto;object-fit:contain;" />`;
     case 'publicis-sapient':
-      return `<svg viewBox="0 0 156 36" style="height:30px;width:auto;" role="img" aria-label="Publicis Sapient logo"><circle cx="14" cy="18" r="11" fill="#FE414D"/><path d="M10 18 L14 12 L18 18 L14 24 Z" fill="#FFFFFF"/><text x="32" y="16" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">publicis</text><text x="32" y="29" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="12" font-weight="700" fill="#0F172A">sapient</text></svg>`;
+      return `<img src="assets/logos/publicis-sapient.svg" alt="Publicis Sapient" style="height:44px;width:auto;object-fit:contain;" />`;
     case 'bank-of-america':
-      return `<svg viewBox="0 0 218 36" style="height:28px;width:auto;" role="img" aria-label="Bank of America logo"><text x="0" y="24" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.8" fill="#012169">BANK OF AMERICA</text><g transform="translate(160,7)"><path d="M2 15.5 C9 11.2, 17 8.4, 24.5 6.8 L27.8 8.3 C20.2 10.1, 12.2 13, 5.2 17.5 Z" fill="#012169"/><path d="M8.5 19.2 C15.5 14.8, 23.2 12, 31 10.3 L34.2 11.8 C26.4 13.7, 18.6 16.6, 11.7 21.2 Z" fill="#012169"/><path d="M17.5 6.4 C24.2 4.3, 31.2 3.1, 37.8 2.6 L40.6 4.1 C33.8 4.8, 27 6.1, 20.4 8.2 Z" fill="#E31837"/><path d="M25 9.8 C31.8 7.5, 39 6.1, 46 5.4 L49 7 C42 7.9, 34.8 9.4, 28 11.8 Z" fill="#E31837"/><path d="M18.6 22.8 C26.8 17.8, 36.2 14.3, 45.8 12.2 L49.8 14.2 C39.8 16.5, 30.2 20.1, 21.8 25.2 Z" fill="#E31837"/></g></svg>`;
+      return `<img src="assets/logos/bank-of-america.svg" alt="Bank of America" style="height:24px;width:auto;object-fit:contain;" />`;
     case 'connectwise':
-      return `<svg viewBox="0 0 156 34" style="height:28px;width:auto;" role="img" aria-label="ConnectWise logo"><path d="M4 22 L12 8 L20 22 L16 22 L12 15 L8 22 Z" fill="#005CB9"/><path d="M14 22 L22 8 L30 22 L26 22 L22 15 L18 22 Z" fill="#00A3E0"/><text x="36" y="22" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#0B2D52">Connect<tspan fill="#005CB9">Wise</tspan></text></svg>`;
+      return `<div style="height:32px;width:168px;overflow:hidden;"><img src="assets/logos/connectwise.png" alt="ConnectWise" style="width:100%;height:100%;object-fit:cover;object-position:center;" /></div>`;
     case 'algoworks':
-      return `<svg viewBox="0 0 142 34" style="height:28px;width:auto;" role="img" aria-label="Algoworks logo"><path d="M6 25 L16 7 L26 25 H20 L16 17 L12 25 Z" fill="#D62828"/><circle cx="16" cy="24" r="2.2" fill="#0F172A"/><text x="33" y="23" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#0F172A">algo<tspan fill="#D62828">works</tspan></text></svg>`;
+      return `<div style="display:inline-flex;align-items:center;gap:8px;"><div style="width:32px;height:32px;border-radius:6px;background:#0f172a;padding:4px;display:flex;align-items:center;justify-content:center;"><img src="assets/logos/algoworks.svg" alt="Algoworks" style="width:100%;height:100%;object-fit:contain;" /></div><span style="font-size:17px;font-weight:700;letter-spacing:-0.02em;color:#0f172a;">algoworks</span></div>`;
     case 'ameyo':
-      return `<svg viewBox="0 0 124 34" style="height:28px;width:auto;" role="img" aria-label="Ameyo Soft Solutions logo"><circle cx="14" cy="17" r="10" fill="none" stroke="#F58220" stroke-width="3.5"/><path d="M14 7 A10 10 0 0 1 24 17" fill="none" stroke="#0B4F8A" stroke-width="3.5"/><text x="32" y="23" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-size="17" font-weight="700" fill="#0B4F8A">ameyo</text></svg>`;
+      return `<img src="assets/logos/ameyo.png" alt="Ameyo Soft Solutions" style="height:32px;width:auto;object-fit:contain;" />`;
     default:
       return '';
   }
@@ -103,7 +103,7 @@ export function generateGitHubIndexHtml(options: ExportOptions): string {
               <div class="role-meta">
                 <span class="mono period">${escapeHtml(role.period)}</span>
                 <span>${escapeHtml(role.location)}</span>
-                <div class="role-logo">${getCompanyLogoSvg(role.id)}</div>
+                <div class="role-logo">${getCompanyLogoHtml(role.id)}</div>
               </div>
             </div>
             <ul class="role-bullets">
@@ -278,17 +278,16 @@ export function generateGitHubIndexHtml(options: ExportOptions): string {
 
     /* About Section */
     .about { background: #fff; padding: 72px 0; }
-    .about-grid { display: grid; grid-template-columns: 248px 1fr; gap: 44px; align-items: start; }
-    .portrait-wrap { display: flex; flex-direction: column; align-items: flex-start; padding-top: 4px; }
+    .about-grid { display: grid; grid-template-columns: 320px 1fr; gap: 44px; align-items: stretch; }
+    .portrait-wrap { display: flex; flex-direction: column; }
     .portrait-card {
-      width: 224px; height: 224px; border-radius: 999px; overflow: hidden;
-      border: 4px solid #fff; background: var(--bg);
-      box-shadow: 0 4px 14px rgba(15,23,42,0.1);
-      outline: 1px solid var(--border);
+      width: 100%; height: 100%; min-height: 400px; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--bg);
+      padding: 8px; box-shadow: 0 2px 8px rgba(15,23,42,0.06);
     }
     .portrait-card img, .portrait-fallback {
       width: 100%; height: 100%; object-fit: cover; object-position: top;
-      display: block;
+      border-radius: 12px; display: block;
     }
     .portrait-fallback {
       align-items: center; justify-content: center;
@@ -471,10 +470,6 @@ export function generateGitHubIndexHtml(options: ExportOptions): string {
           <a class="social-btn" href="mailto:${escapeHtml(RESUME_PROFILE.email)}" aria-label="Email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </a>
-        </div>
-        <div class="hero-actions">
-          <a href="#experience" class="btn-cyan">Explore Experience</a>
-          <button type="button" class="btn-ghost" onclick="window.print()">Save 2-Page PDF</button>
         </div>
       </div>
     </section>
