@@ -213,6 +213,11 @@
     return gradClient;
   }
 
+  const SPACE_URL =
+    "https://" +
+    "vish7254-vishal-resume-bot" +
+    ".hf.space";
+
   async function sendMessage(query) {
     if (!query.trim()) return;
     appendMsg(query, "user");
@@ -222,25 +227,45 @@
     const loadingEl = appendMsg("Searching resume & reranking...", "bot");
 
     try {
-      const client = await getClient();
-      const result = await client.predict("/chat", { message: query });
-      const payload = Array.isArray(result.data) ? result.data[0] : result.data;
+      const endpoint = SPACE_URL + "/gradio_api/call/chat";
+      const postRes = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: [query] }),
+      });
+
+      if (!postRes.ok) {
+        throw new Error("HTTP " + postRes.status);
+      }
+
+      const { event_id } = await postRes.json();
+      const sseRes = await fetch(endpoint + "/" + event_id);
+      const sseText = await sseRes.text();
+
+      const dataLine = sseText.split("\n").find((l) => l.startsWith("data: "));
+      if (!dataLine) {
+        throw new Error("Empty stream response");
+      }
+
+      const parsed = JSON.parse(dataLine.replace("data: ", ""));
+      const result = Array.isArray(parsed) ? parsed[0] : parsed;
 
       loadingEl.remove();
       appendMsg(
-        payload.reply || JSON.stringify(payload),
+        result.reply || "No answer returned.",
         "bot",
-        payload.model || "LangGraph RAG"
+        result.model || "LangGraph RAG"
       );
     } catch (err) {
-      gradClient = null;
-      loadingEl.textContent = `Error: ${err.message || err}. If the Space was asleep, wait 15s and retry.`;
+      loadingEl.textContent =
+        "Error: " + (err.message || err) + ". Wait 15s and retry if Space was waking up.";
       console.error("Resume Chatbot Error:", err);
     } finally {
       sendBtn.disabled = false;
     }
   }
 
+  
   document.getElementById("vr-chat-form").addEventListener("submit", (e) => {
     e.preventDefault();
     sendMessage(inputEl.value);
