@@ -18,6 +18,7 @@ import {
   EDUCATION_LIST,
   EXPERIENCE_LIST,
   ExportOptions,
+  LEARNING_SKILLS,
   RESUME_PROFILE,
   SKILL_GROUPS,
 } from './data/resumeData';
@@ -452,6 +453,36 @@ export default function App() {
                     </p>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-8 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 md:p-7">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <h3 className="text-base font-bold text-[#0F172A]">
+                    {LEARNING_SKILLS.title}
+                  </h3>
+                  <span aria-hidden="true" className="text-[#CBD5E1]">
+                    ·
+                  </span>
+                  <span className="text-sm font-medium text-[#0891B2]">
+                    {LEARNING_SKILLS.subtitle}
+                  </span>
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 gap-6 divide-y divide-[#E2E8F0] md:grid-cols-2 md:divide-x md:divide-y-0">
+                  {LEARNING_SKILLS.items.map((item, idx) => (
+                    <div
+                      key={item.label}
+                      className={idx === 1 ? 'pt-5 md:pl-6 md:pt-0' : ''}
+                    >
+                      <h4 className="text-sm font-semibold text-[#0F172A]">
+                        {item.label}
+                      </h4>
+                      <p className="mt-2 text-sm leading-7 text-[#475569]">
+                        {item.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>

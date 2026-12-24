@@ -253,6 +253,21 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
+export const LEARNING_SKILLS = {
+  title: 'Learning & Future Skills',
+  subtitle: 'GenAI & LLMOps',
+  items: [
+    {
+      label: 'End-to-End GenAI & LLMOps Architecture',
+      text: 'Completed hands-on study of end-to-end GenAI & LLMOps architectures, covering retrieval pipelines (RAG, VectorDBs, Rerankers), agentic protocols (MCP, Agentic Memory), and production governance (LLM Gateways, Guardrails, Observability, Evals, and Red Teaming).',
+    },
+    {
+      label: 'Production RAG & Agentic Chatbot (In Progress)',
+      text: 'Building an end-to-end RAG assistant with LangGraph, MCP, Qdrant, and FlashRank, backed by hands-on proficiency across LangChain, ChromaDB/FAISS, LLM Gateways (Portkey/TensorZero), Evals/Observability (RAGAS, DeepEval, LangSmith, Logfire), and AI Safety (NeMo Guardrails, Llama Guard, PyRIT, Garak).',
+    },
+  ],
+};
+
 export const EDUCATION_LIST: EducationItem[] = [
   {
     degree: 'Bachelor of Technology (B.Tech)',

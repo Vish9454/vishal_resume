@@ -4,6 +4,7 @@ import {
   EXPERIENCE_LIST,
   ExportOptions,
   GITHUB_SKILLSOFT_URL,
+  LEARNING_SKILLS,
   RESUME_PROFILE,
   SKILL_GROUPS,
 } from '../data/resumeData';
@@ -112,6 +113,16 @@ export function PrintableResume({ options }: PrintableResumeProps) {
               {group.items.join(', ')}
             </p>
           ))}
+          <div className="pt-1">
+            <p className="text-[#0F172A] font-bold">
+              {LEARNING_SKILLS.title} ({LEARNING_SKILLS.subtitle}):
+            </p>
+            <ul className="list-disc pl-4 space-y-0.5 text-[8.2pt] leading-[1.35] text-[#1E293B] mt-0.5">
+              {LEARNING_SKILLS.items.map((item) => (
+                <li key={item.label}>{item.text}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
