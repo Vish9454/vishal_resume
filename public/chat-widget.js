@@ -1,6 +1,5 @@
 (function () {
   const SPACE_BASE = "https://hf.space";
-
   const style = document.createElement("style");
   style.textContent = `
     #vr-chat-btn {
