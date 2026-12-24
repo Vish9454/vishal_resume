@@ -201,6 +201,18 @@
     return div;
   }
 
+  let gradClient = null;
+
+  async function getClient() {
+    if (!gradClient) {
+      const { Client } = await import(
+        "https://jsdelivr.net"
+      );
+      gradClient = await Client.connect("vish7254/vishal-resume-bot");
+    }
+    return gradClient;
+  }
+
   async function sendMessage(query) {
     if (!query.trim()) return;
     appendMsg(query, "user");
@@ -210,39 +222,24 @@
     const loadingEl = appendMsg("Searching resume & reranking...", "bot");
 
     try {
-      const postRes = await fetch(`${SPACE_BASE}/gradio_api/call/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data: [query] }),
-      });
-
-      if (!postRes.ok) {
-        throw new Error(`HTTP ${postRes.status} from Space`);
-      }
-
-      const { event_id } = await postRes.json();
-      const sseRes = await fetch(`${SPACE_BASE}/gradio_api/call/chat/${event_id}`);
-      const sseText = await sseRes.text();
-
-      const lines = sseText.split("\n");
-      const dataLine = lines.find((l) => l.startsWith("data: "));
-      if (!dataLine) {
-        throw new Error("No data payload returned: " + sseText.slice(0, 120));
-      }
-
-      const parsed = JSON.parse(dataLine.replace("data: ", ""));
-      const result = Array.isArray(parsed) ? parsed[0] : parsed;
+      const client = await getClient();
+      const result = await client.predict("/chat", { message: query });
+      const payload = Array.isArray(result.data) ? result.data[0] : result.data;
 
       loadingEl.remove();
-      appendMsg(result.reply || "No answer returned.", "bot", result.model || "RAG");
+      appendMsg(
+        payload.reply || JSON.stringify(payload),
+        "bot",
+        payload.model || "LangGraph RAG"
+      );
     } catch (err) {
-      loadingEl.textContent = `Connection error (${err.message}). If the Space was asleep, wait 15s and retry.`;
+      gradClient = null;
+      loadingEl.textContent = `Error: ${err.message || err}. If the Space was asleep, wait 15s and retry.`;
       console.error("Resume Chatbot Error:", err);
     } finally {
       sendBtn.disabled = false;
     }
   }
-
 
   document.getElementById("vr-chat-form").addEventListener("submit", (e) => {
     e.preventDefault();
