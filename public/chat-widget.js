@@ -1,6 +1,5 @@
 (function () {
   const SPACE_URL = "https://vish7254-vishal-resume-bot.hf.space";
-  const SPACE_PAGE_URL = "https://huggingface.co/spaces/vish7254/vishal-resume-bot/";
 
   const style = document.createElement("style");
   style.textContent = `
@@ -69,14 +68,6 @@
       gap: 12px;
     }
     #vr-chat-header h4 { margin: 0; font-size: 15px; font-weight: 600; }
-    #vr-chat-header a {
-      font-size: 11px;
-      color: #67e8f9;
-      text-decoration: none;
-      display: inline-block;
-      margin-top: 2px;
-    }
-    #vr-chat-header a:hover { text-decoration: underline; }
     #vr-chat-close {
       background: none;
       border: none;
@@ -183,7 +174,6 @@
     <div id="vr-chat-header">
       <div>
         <h4>Vishal's Resume Assistant</h4>
-        <a href="${SPACE_PAGE_URL}" target="_blank" rel="noopener noreferrer">LangGraph · Qdrant · FlashRank on Hugging Face ↗</a>
       </div>
       <button id="vr-chat-close" type="button" aria-label="Close chat">&times;</button>
     </div>
