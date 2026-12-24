@@ -215,13 +215,20 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data: [query] }),
       });
-      const { event_id } = await postRes.json();
 
+      if (!postRes.ok) {
+        throw new Error(`HTTP ${postRes.status} from Space`);
+      }
+
+      const { event_id } = await postRes.json();
       const sseRes = await fetch(`${SPACE_BASE}/gradio_api/call/chat/${event_id}`);
       const sseText = await sseRes.text();
 
-      const dataLine = sseText.split("\n").find((l) => l.startsWith("data: "));
-      if (!dataLine) throw new Error("Empty response from Space");
+      const lines = sseText.split("\n");
+      const dataLine = lines.find((l) => l.startsWith("data: "));
+      if (!dataLine) {
+        throw new Error("No data payload returned: " + sseText.slice(0, 120));
+      }
 
       const parsed = JSON.parse(dataLine.replace("data: ", ""));
       const result = Array.isArray(parsed) ? parsed[0] : parsed;
@@ -229,11 +236,13 @@
       loadingEl.remove();
       appendMsg(result.reply || "No answer returned.", "bot", result.model || "RAG");
     } catch (err) {
-      loadingEl.textContent = "Backend is waking up from sleep—please send your message again in 10 seconds!";
+      loadingEl.textContent = `Connection error (${err.message}). If the Space was asleep, wait 15s and retry.`;
+      console.error("Resume Chatbot Error:", err);
     } finally {
       sendBtn.disabled = false;
     }
   }
+
 
   document.getElementById("vr-chat-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -244,3 +253,5 @@
     chip.addEventListener("click", () => sendMessage(chip.getAttribute("data-q")));
   });
 })();
+
+
