@@ -84,7 +84,10 @@
     line-height: 1.38;
   }
 
-  .no-print {
+  .no-print,
+  #vr-chat-btn,
+  #vr-chat-badge,
+  #vr-chat-box {
     display: none !important;
   }
 

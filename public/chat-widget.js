@@ -1,18 +1,20 @@
 (function () {
-  const SPACE_BASE = "https://hf.space";
+  const SPACE_URL = "https://vish7254-vishal-resume-bot.hf.space";
+  const SPACE_PAGE_URL = "https://huggingface.co/spaces/vish7254/vishal-resume-bot/";
+
   const style = document.createElement("style");
   style.textContent = `
     #vr-chat-btn {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(135deg, #00B4D9, #0891B2);
       color: #fff;
       border: none;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 8px 24px rgba(8, 145, 178, 0.35);
       cursor: pointer;
       z-index: 99999;
       display: flex;
@@ -21,8 +23,8 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     #vr-chat-btn:hover {
-      transform: scale(1.07);
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.55);
+      transform: scale(1.06);
+      box-shadow: 0 10px 28px rgba(8, 145, 178, 0.48);
     }
     #vr-chat-badge {
       position: fixed;
@@ -30,19 +32,20 @@
       right: 92px;
       background: #0f172a;
       color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       font-size: 13px;
+      font-weight: 500;
       padding: 7px 12px;
       border-radius: 8px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
       z-index: 99998;
       pointer-events: none;
     }
     #vr-chat-box {
       position: fixed;
-      bottom: 94px;
+      bottom: 92px;
       right: 24px;
-      width: 370px;
+      width: 376px;
       max-width: calc(100vw - 32px);
       height: 500px;
       max-height: calc(100vh - 120px);
@@ -54,7 +57,7 @@
       flex-direction: column;
       overflow: hidden;
       z-index: 99999;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     }
     #vr-chat-header {
       background: linear-gradient(135deg, #0f172a, #1e293b);
@@ -63,10 +66,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
     #vr-chat-header h4 { margin: 0; font-size: 15px; font-weight: 600; }
-    #vr-chat-header span { font-size: 11px; color: #94a3b8; display: block; }
-    #vr-chat-close { background: none; border: none; color: #cbd5e1; font-size: 20px; cursor: pointer; }
+    #vr-chat-header a {
+      font-size: 11px;
+      color: #67e8f9;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 2px;
+    }
+    #vr-chat-header a:hover { text-decoration: underline; }
+    #vr-chat-close {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 22px;
+      line-height: 1;
+      padding: 4px;
+      cursor: pointer;
+    }
+    #vr-chat-close:hover { color: #ffffff; }
     #vr-chat-messages {
       flex: 1;
       padding: 14px;
@@ -77,16 +97,17 @@
       gap: 10px;
     }
     .vr-msg {
-      max-width: 85%;
+      max-width: 88%;
       padding: 10px 13px;
       border-radius: 12px;
       font-size: 13.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       word-wrap: break-word;
+      white-space: pre-wrap;
     }
     .vr-bot { background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; align-self: flex-start; }
-    .vr-user { background: #2563eb; color: #ffffff; align-self: flex-end; }
-    .vr-meta { font-size: 10px; color: #64748b; margin-top: 5px; }
+    .vr-user { background: #0891B2; color: #ffffff; align-self: flex-end; }
+    .vr-meta { font-size: 10px; color: #64748b; margin-top: 6px; white-space: normal; }
     #vr-chips {
       display: flex;
       gap: 6px;
@@ -104,8 +125,9 @@
       background: #fff;
       color: #334155;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .vr-chip:hover { background: #e2e8f0; }
+    .vr-chip:hover { background: #ecfeff; border-color: #0891B2; color: #0e7490; }
     #vr-chat-form {
       display: flex;
       padding: 10px;
@@ -121,47 +143,57 @@
       font-size: 13.5px;
       outline: none;
     }
+    #vr-chat-input:focus { border-color: #0891B2; }
     #vr-chat-send {
-      background: #2563eb;
+      background: #0891B2;
       color: #fff;
       border: none;
       border-radius: 8px;
       padding: 0 14px;
       font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
     }
+    #vr-chat-send:hover:not(:disabled) { background: #0e7490; }
     #vr-chat-send:disabled { opacity: 0.6; cursor: not-allowed; }
+    @media (max-width: 480px) {
+      #vr-chat-badge { display: none !important; }
+    }
+    @media print {
+      #vr-chat-btn, #vr-chat-badge, #vr-chat-box { display: none !important; }
+    }
   `;
   document.head.appendChild(style);
 
   const badge = document.createElement("div");
   badge.id = "vr-chat-badge";
-  badge.textContent = "Ask AI about Vishal's Resume ✨";
+  badge.textContent = "Ask about Vishal's Resume";
 
   const btn = document.createElement("button");
   btn.id = "vr-chat-btn";
+  btn.type = "button";
   btn.setAttribute("aria-label", "Open Resume Chatbot");
-  btn.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`;
+  btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`;
 
   const box = document.createElement("div");
   box.id = "vr-chat-box";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-label", "Vishal's Resume Assistant");
   box.innerHTML = `
     <div id="vr-chat-header">
       <div>
-        <h4>Vishal's Resume AI</h4>
-        <span>LangGraph · Qdrant · FlashRank RAG</span>
+        <h4>Vishal's Resume Assistant</h4>
+        <a href="${SPACE_PAGE_URL}" target="_blank" rel="noopener noreferrer">LangGraph · Qdrant · FlashRank on Hugging Face ↗</a>
       </div>
-      <button id="vr-chat-close">&times;</button>
+      <button id="vr-chat-close" type="button" aria-label="Close chat">&times;</button>
     </div>
     <div id="vr-chat-messages">
-      <div class="vr-msg vr-bot">
-        Hi! I'm Vishal's AI Resume Assistant. Ask me anything about his GenAI & LLMOps skills, RAG projects, or experience.
-      </div>
+      <div class="vr-msg vr-bot">Hi! Ask me anything about Vishal's GenAI &amp; LLMOps skills, RAG projects, or experience.</div>
     </div>
     <div id="vr-chips">
-      <button class="vr-chip" data-q="Summarize Vishal's GenAI & LLMOps stack">GenAI & LLMOps Stack</button>
-      <button class="vr-chip" data-q="Tell me about Vishal's Production RAG project">Production RAG Project</button>
-      <button class="vr-chip" data-q="What companies and roles has Vishal worked in?">Experience & Roles</button>
+      <button class="vr-chip" type="button" data-q="Summarize Vishal's GenAI & LLMOps stack">GenAI &amp; LLMOps Stack</button>
+      <button class="vr-chip" type="button" data-q="Tell me about Vishal's Production RAG project">Production RAG Project</button>
+      <button class="vr-chip" type="button" data-q="What companies and roles has Vishal worked in?">Experience &amp; Roles</button>
     </div>
     <form id="vr-chat-form">
       <input id="vr-chat-input" type="text" placeholder="Ask about Vishal's resume..." required />
@@ -173,13 +205,19 @@
   document.body.appendChild(btn);
   document.body.appendChild(box);
 
+  function setOpen(open) {
+    box.style.display = open ? "flex" : "none";
+    badge.style.display = open ? "none" : "block";
+    if (open) {
+      inputEl.focus();
+    }
+  }
+
   btn.addEventListener("click", () => {
-    const isOpen = box.style.display === "flex";
-    box.style.display = isOpen ? "none" : "flex";
-    badge.style.display = isOpen ? "block" : "none";
+    setOpen(box.style.display !== "flex");
   });
   document.getElementById("vr-chat-close").addEventListener("click", () => {
-    box.style.display = "none";
+    setOpen(false);
   });
 
   const messagesEl = document.getElementById("vr-chat-messages");
@@ -201,71 +239,96 @@
     return div;
   }
 
-  let gradClient = null;
+  function parseSseResult(sseText) {
+    let currentEvent = "";
+    let lastCompleteData = null;
+    let lastErrorData = null;
+    let lastData = null;
 
-  async function getClient() {
-    if (!gradClient) {
-      const { Client } = await import(
-        "https://jsdelivr.net"
-      );
-      gradClient = await Client.connect("vish7254/vishal-resume-bot");
+    for (const rawLine of sseText.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line) {
+        currentEvent = "";
+        continue;
+      }
+      if (line.startsWith("event:")) {
+        currentEvent = line.slice(6).trim();
+      } else if (line.startsWith("data:")) {
+        const data = line.slice(5).trim();
+        lastData = data;
+        if (currentEvent === "complete") {
+          lastCompleteData = data;
+        } else if (currentEvent === "error") {
+          lastErrorData = data;
+        }
+      }
     }
-    return gradClient;
+
+    if (lastErrorData && !lastCompleteData) {
+      throw new Error("Space returned an error: " + lastErrorData);
+    }
+
+    const payload = lastCompleteData || lastData;
+    if (!payload) {
+      throw new Error("Empty stream response");
+    }
+
+    const parsed = JSON.parse(payload);
+    return Array.isArray(parsed) ? parsed[0] : parsed;
   }
 
-  const SPACE_URL =
-    "https://" +
-    "vish7254-vishal-resume-bot" +
-    ".hf.space";
-
   async function sendMessage(query) {
-    if (!query.trim()) return;
-    appendMsg(query, "user");
+    const trimmed = (query || "").trim();
+    if (!trimmed) return;
+    appendMsg(trimmed, "user");
     inputEl.value = "";
     sendBtn.disabled = true;
 
     const loadingEl = appendMsg("Searching resume & reranking...", "bot");
 
     try {
-      const endpoint = SPACE_URL + "/gradio_api/call/chat";
+      const endpoint = `${SPACE_URL}/gradio_api/call/chat`;
       const postRes = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data: [query] }),
+        body: JSON.stringify({ data: [trimmed] }),
       });
 
       if (!postRes.ok) {
-        throw new Error("HTTP " + postRes.status);
+        throw new Error(`HTTP ${postRes.status}`);
       }
 
       const { event_id } = await postRes.json();
-      const sseRes = await fetch(endpoint + "/" + event_id);
-      const sseText = await sseRes.text();
-
-      const dataLine = sseText.split("\n").find((l) => l.startsWith("data: "));
-      if (!dataLine) {
-        throw new Error("Empty stream response");
+      if (!event_id) {
+        throw new Error("Missing event ID from Hugging Face Space");
       }
 
-      const parsed = JSON.parse(dataLine.replace("data: ", ""));
-      const result = Array.isArray(parsed) ? parsed[0] : parsed;
+      const sseRes = await fetch(`${endpoint}/${encodeURIComponent(event_id)}`);
+      if (!sseRes.ok) {
+        throw new Error(`Stream HTTP ${sseRes.status}`);
+      }
+      const sseText = await sseRes.text();
+      const result = parseSseResult(sseText);
 
       loadingEl.remove();
-      appendMsg(
-        result.reply || "No answer returned.",
-        "bot",
-        result.model || "LangGraph RAG"
-      );
+      if (typeof result === "string") {
+        appendMsg(result, "bot", "LangGraph RAG");
+      } else {
+        appendMsg(
+          (result && result.reply) || "No answer returned.",
+          "bot",
+          (result && result.model) || "LangGraph RAG"
+        );
+      }
     } catch (err) {
       loadingEl.textContent =
-        "Error: " + (err.message || err) + ". Wait 15s and retry if Space was waking up.";
+        "Error: " + (err && err.message ? err.message : err) + ". Wait 15s and retry if the Space was waking up.";
       console.error("Resume Chatbot Error:", err);
     } finally {
       sendBtn.disabled = false;
     }
   }
 
-  
   document.getElementById("vr-chat-form").addEventListener("submit", (e) => {
     e.preventDefault();
     sendMessage(inputEl.value);
@@ -275,5 +338,3 @@
     chip.addEventListener("click", () => sendMessage(chip.getAttribute("data-q")));
   });
 })();
-
-
