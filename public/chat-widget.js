@@ -196,6 +196,7 @@
     .vr-bot ul { margin: 4px 0 8px 0; padding-left: 18px; list-style: disc; }
     .vr-bot li { margin-bottom: 4px; }
     .vr-bot strong { font-weight: 600; color: #0f172a; }
+    .vr-bot em { font-style: italic; color: #334155; }
     .vr-bot code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
     .vr-user { background: #0891B2; color: #ffffff; align-self: flex-end; }
     .vr-meta { font-size: 10px; color: #64748b; margin-top: 8px; padding-top: 6px; border-top: 1px solid #f1f5f9; white-space: normal; }
@@ -421,7 +422,7 @@
   const sendBtn = document.getElementById("vr-chat-send");
 
   function appendInlineMarkdown(parent, text) {
-    const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+    const tokenRegex = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`)/g;
     let lastIndex = 0;
     let match;
     while ((match = tokenRegex.exec(text)) !== null) {
@@ -433,6 +434,10 @@
         const strong = document.createElement("strong");
         strong.textContent = token.slice(2, -2);
         parent.appendChild(strong);
+      } else if (token.startsWith("*") && token.endsWith("*")) {
+        const em = document.createElement("em");
+        em.textContent = token.slice(1, -1);
+        parent.appendChild(em);
       } else if (token.startsWith("`") && token.endsWith("`")) {
         const code = document.createElement("code");
         code.textContent = token.slice(1, -1);

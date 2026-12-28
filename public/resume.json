@@ -4,12 +4,19 @@
   "role": "Senior Application Developer (Assistant Vice President)",
   "company": "Citi Bank",
   "experience": "10+ years",
+  "totalCompanies": 6,
   "documents": [
     {
       "id": "profile",
       "section": "Profile",
       "title": "Profile & Summary — Vishal Singh",
       "text": "Name: Vishal Singh\nCurrent Role: Senior Application Developer (Assistant Vice President) at Citi Bank\nLocation: Pune, Maharashtra, India\nExperience: 10+ years\nEmail: vish9454@gmail.com\nPhone: +91 9205725487\nLinkedIn: https://www.linkedin.com/in/vishal-singh-22011994/\nGitHub: https://github.com/Vish9454\nPortfolio: https://github.com/Vish9454/vishal_resume\n\nWorking as Senior Application Developer (Assistant Vice President) in Citi Bank. Professional with 10+ years of experience in Python, Django/Flask/FastAPI, PostgreSQL, APIs, Payment Gateways, AWS, Azure, Docker, Celery, Redis, Pytest, Linux, Kafka, Scripting, Hadoop/HDFS, Spark/PySpark, SQL, Hive, Impala, Networking. Obtained certificates for AI/ML and Pandas. Have briefly worked on ML/AI, LLM, Data Science, JavaScript, HTML/CSS.\nExperience in Migration, Research and Analysis, Requirement gathering, Product development, Dev testing and Production support, Backend Development using Open Source Technologies, Downstream/Upstream. Interested in Banking/Insurance/Medical/Teaching Domain Technology, Automation, Product and Research & Development.\n\nAreas of Focus: Backend Architecture (Python), Big Data & ETL Migrations, Distributed Systems & Messaging, Cloud Engineering (AWS & Azure), System Design (LLD / HLD), SOLID Principles & Design Patterns, Data Structures & Algorithms, Linux & Production Reliability."
+    },
+    {
+      "id": "career-overview",
+      "section": "Experience",
+      "title": "Complete Career Timeline — All 6 Companies",
+      "text": "Vishal Singh has worked across 6 companies in total (1 current company + 5 previous companies):\n1. Citi Bank — Senior Application Developer (Assistant Vice President) (Jan 2026 – Present, Pune, Maharashtra) [Current Role]\n2. Publicis Sapient — Senior Software Engineer (July 2025 – Dec 2025, Pune, Maharashtra) [Previous Role]\n3. Bank of America — Software Engineer 2B (Jan 2023 – July 2025, Mumbai, Maharashtra) [Previous Role]\n4. ConnectWise — Software Engineer 2 (Oct 2021 – Jan 2023, Mumbai, Maharashtra) [Previous Role]\n5. Algoworks — Software Engineer (Nov 2020 – Oct 2021, Noida, UP) [Previous Role]\n6. Ameyo Soft Solutions — Product Engineer (Nov 2018 – Nov 2020, Gurugram, Haryana) [Previous Role]"
     },
     {
       "id": "exp-citi-bank",
