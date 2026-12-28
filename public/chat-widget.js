@@ -3,127 +3,145 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    @keyframes vrFloat {
+    @keyframes vrBotFloat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
-    @keyframes vrWiggle {
-      0%, 70%, 100% { transform: rotate(0deg); }
-      78% { transform: rotate(-10deg); }
-      86% { transform: rotate(10deg); }
-      94% { transform: rotate(-5deg); }
+    @keyframes vrShadowPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.9; }
+      50% { transform: scaleX(0.76); opacity: 0.45; }
     }
-    @keyframes vrPulseRing {
-      0% { transform: scale(1); opacity: 0.78; }
-      100% { transform: scale(1.72); opacity: 0; }
+    @keyframes vrWaveArm {
+      0%, 55%, 100% { transform: rotate(0deg); }
+      63% { transform: rotate(18deg); }
+      71% { transform: rotate(-10deg); }
+      79% { transform: rotate(16deg); }
+      87% { transform: rotate(-6deg); }
     }
-    @keyframes vrGlow {
-      0%, 100% { box-shadow: 0 8px 22px rgba(8, 145, 178, 0.42), 0 0 0 0 rgba(0, 180, 217, 0.35); }
-      50% { box-shadow: 0 14px 30px rgba(8, 145, 178, 0.58), 0 0 18px 2px rgba(0, 180, 217, 0.45); }
+    @keyframes vrBlink {
+      0%, 92%, 98%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
     }
-    @keyframes vrDotBounce {
-      0%, 60%, 100% { transform: translateY(0); opacity: 0.65; }
-      30% { transform: translateY(-2.8px); opacity: 1; }
+    @keyframes vrAntennaGlow {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.18); filter: brightness(1.18); }
+    }
+    @keyframes vrBubblePop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
     }
     #vr-chat-btn {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 58px;
-      height: 58px;
+      bottom: 18px;
+      right: 20px;
+      width: 76px;
+      height: 82px;
+      padding: 0;
       border-radius: 50%;
-      background: linear-gradient(135deg, #00C6E6, #0891B2);
-      color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 8px 24px rgba(8, 145, 178, 0.42);
+      background: transparent;
+      border: none;
       cursor: pointer;
       z-index: 99999;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: visible;
-      animation: vrFloat 2.4s ease-in-out infinite, vrGlow 2.4s ease-in-out infinite;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-    }
-    #vr-chat-btn::before,
-    #vr-chat-btn::after {
-      content: "";
-      position: absolute;
-      inset: -2px;
-      border-radius: 50%;
-      border: 2.5px solid #00B4D9;
-      pointer-events: none;
-      animation: vrPulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-    }
-    #vr-chat-btn::after {
-      animation-delay: 1.1s;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #vr-chat-btn:hover {
-      animation-play-state: paused;
-      transform: scale(1.09);
-      box-shadow: 0 12px 30px rgba(8, 145, 178, 0.58);
+      transform: scale(1.08);
     }
     #vr-chat-btn:active {
       transform: scale(0.95);
     }
-    #vr-chat-btn.vr-open {
-      animation: none;
+    #vr-chat-btn .vr-mascot-svg {
+      width: 76px;
+      height: 82px;
+      filter: drop-shadow(0 6px 14px rgba(8, 145, 178, 0.26));
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #vr-chat-btn.vr-open::before,
-    #vr-chat-btn.vr-open::after {
-      animation: none;
-      opacity: 0;
+    #vr-chat-btn .vr-bot-body {
+      animation: vrBotFloat 2.6s ease-in-out infinite;
+      transform-origin: 60px 68px;
     }
-    #vr-chat-btn .vr-icon-chat,
-    #vr-chat-btn .vr-icon-close {
+    #vr-chat-btn .vr-bot-shadow {
+      animation: vrShadowPulse 2.6s ease-in-out infinite;
+      transform-origin: 60px 123px;
+    }
+    #vr-chat-btn .vr-bot-arm-left {
+      animation: vrWaveArm 3.2s ease-in-out infinite;
+      transform-origin: 39px 89px;
+    }
+    #vr-chat-btn .vr-bot-eyes {
+      animation: vrBlink 4.4s ease-in-out infinite;
+      transform-origin: 60px 56px;
+    }
+    #vr-chat-btn .vr-bot-antenna-tip {
+      animation: vrAntennaGlow 1.9s ease-in-out infinite;
+      transform-origin: 60px 11.5px;
+    }
+    #vr-chat-btn .vr-close-fab {
       position: absolute;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-    }
-    #vr-chat-btn:not(.vr-open) .vr-icon-chat {
-      animation: vrWiggle 3.2s ease-in-out infinite;
-      transform-origin: center;
-    }
-    #vr-chat-btn .vr-icon-close {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00C6E6, #0891B2);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(8, 145, 178, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       opacity: 0;
       transform: rotate(-90deg) scale(0.6);
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
-    #vr-chat-btn.vr-open .vr-icon-chat {
+    #vr-chat-btn.vr-open .vr-mascot-svg {
       opacity: 0;
-      transform: rotate(90deg) scale(0.6);
+      transform: scale(0.6);
+      pointer-events: none;
     }
-    #vr-chat-btn.vr-open .vr-icon-close {
+    #vr-chat-btn.vr-open .vr-close-fab {
       opacity: 1;
       transform: rotate(0deg) scale(1);
     }
-    #vr-chat-btn .vr-dot {
-      transform-origin: center;
-      animation: vrDotBounce 1.2s ease-in-out infinite;
-    }
-    #vr-chat-btn .vr-dot-2 { animation-delay: 0.16s; }
-    #vr-chat-btn .vr-dot-3 { animation-delay: 0.32s; }
     #vr-chat-badge {
       position: fixed;
-      bottom: 34px;
-      right: 92px;
-      background: #0f172a;
-      color: #f8fafc;
+      bottom: 62px;
+      right: 102px;
+      background: linear-gradient(135deg, #ecfeff, #f0fdf4);
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       font-size: 13px;
-      font-weight: 500;
-      padding: 7px 12px;
-      border-radius: 8px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(8, 145, 178, 0.16);
       z-index: 99998;
       pointer-events: none;
+      animation: vrBubblePop 2.8s ease-in-out infinite;
+    }
+    #vr-chat-badge::after {
+      content: "";
+      position: absolute;
+      right: -6px;
+      bottom: 8px;
+      width: 10px;
+      height: 10px;
+      background: #f0fdf4;
+      border-right: 1px solid #a5f3fc;
+      border-bottom: 1px solid #a5f3fc;
+      transform: rotate(-45deg);
     }
     #vr-chat-box {
       position: fixed;
-      bottom: 92px;
+      bottom: 104px;
       right: 24px;
       width: 376px;
       max-width: calc(100vw - 32px);
       height: 500px;
-      max-height: calc(100vh - 120px);
+      max-height: calc(100vh - 128px);
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 16px;
@@ -225,18 +243,21 @@
     #vr-chat-send:disabled { opacity: 0.6; cursor: not-allowed; }
     @media (max-width: 480px) {
       #vr-chat-badge { display: none !important; }
+      #vr-chat-btn { width: 68px; height: 74px; right: 14px; bottom: 14px; }
+      #vr-chat-btn .vr-mascot-svg { width: 68px; height: 74px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      #vr-chat-btn,
-      #vr-chat-btn::before,
-      #vr-chat-btn::after,
-      #vr-chat-btn .vr-icon-chat,
-      #vr-chat-btn .vr-dot {
+      #vr-chat-btn .vr-bot-body,
+      #vr-chat-btn .vr-bot-shadow,
+      #vr-chat-btn .vr-bot-arm-left,
+      #vr-chat-btn .vr-bot-eyes,
+      #vr-chat-btn .vr-bot-antenna-tip,
+      #vr-chat-badge {
         animation: none !important;
       }
       #vr-chat-btn,
-      #vr-chat-btn .vr-icon-chat,
-      #vr-chat-btn .vr-icon-close {
+      #vr-chat-btn .vr-mascot-svg,
+      #vr-chat-btn .vr-close-fab {
         transition: none !important;
       }
     }
@@ -256,16 +277,90 @@
   btn.setAttribute("aria-label", "Open Resume Chatbot");
   btn.setAttribute("aria-expanded", "false");
   btn.innerHTML = `
-    <svg class="vr-icon-chat" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 12.2c0 4.1-3.8 7.3-8.5 7.3-1.1 0-2.2-.2-3.2-.5L5 20.5l1.1-3.4A6.9 6.9 0 0 1 4 12.2C4 8.1 7.8 4.8 12.5 4.8S21 8.1 21 12.2z"></path>
-      <circle class="vr-dot vr-dot-1" cx="8.6" cy="12.2" r="1.4" fill="currentColor" stroke="none"></circle>
-      <circle class="vr-dot vr-dot-2" cx="12.5" cy="12.2" r="1.4" fill="currentColor" stroke="none"></circle>
-      <circle class="vr-dot vr-dot-3" cx="16.4" cy="12.2" r="1.4" fill="currentColor" stroke="none"></circle>
+    <svg class="vr-mascot-svg" viewBox="0 0 120 132" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="vrHeadGrad" x1="18" y1="76" x2="96" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#00C8FF" />
+          <stop offset="52%" stop-color="#1AE5C2" />
+          <stop offset="100%" stop-color="#CBFF72" />
+        </linearGradient>
+        <linearGradient id="vrBodyGrad" x1="34" y1="112" x2="84" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#00C8FF" />
+          <stop offset="58%" stop-color="#1FE6BE" />
+          <stop offset="100%" stop-color="#AEFA84" />
+        </linearGradient>
+        <linearGradient id="vrArmLeftGrad" x1="14" y1="76" x2="40" y2="94" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#00B8F0" />
+          <stop offset="100%" stop-color="#16DCC8" />
+        </linearGradient>
+        <linearGradient id="vrArmRightGrad" x1="76" y1="106" x2="92" y2="84" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#00C4F2" />
+          <stop offset="65%" stop-color="#2CE8BD" />
+          <stop offset="100%" stop-color="#AEFA88" />
+        </linearGradient>
+        <linearGradient id="vrAntennaGrad" x1="48" y1="34" x2="72" y2="8" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#00D2F0" />
+          <stop offset="55%" stop-color="#58EEB0" />
+          <stop offset="100%" stop-color="#CEFF75" />
+        </linearGradient>
+        <linearGradient id="vrVisorGrad" x1="30" y1="44" x2="90" y2="68" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#071626" />
+          <stop offset="100%" stop-color="#04101C" />
+        </linearGradient>
+        <radialGradient id="vrShadowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0891B2" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#0891B2" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <ellipse class="vr-bot-shadow" cx="60" cy="123" rx="24" ry="5" fill="url(#vrShadowGrad)" />
+
+      <g class="vr-bot-body">
+        <path class="vr-bot-arm-left" d="M40 87C31 82 21 76 16 79C12 81.5 16.5 89 27 93C32 95 37 95 40 94Z" fill="url(#vrArmLeftGrad)" />
+
+        <path d="M36 88C36 82.5 41.5 80 51 80H69C78.5 80 84 82.5 84 88C84 99.5 76 114 60 114C44 114 36 99.5 36 88Z" fill="url(#vrBodyGrad)" />
+
+        <path d="M81 84.5C86.5 84.5 90.5 89.5 90.5 97C90.5 103.2 87.5 107.8 83.2 108C79.4 108.2 77.5 103.8 77.5 96.5C77.5 89.8 78.6 84.5 81 84.5Z" fill="url(#vrArmRightGrad)" />
+        <path d="M86.2 89.2C87.7 91.5 88.2 94.6 88 97.6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85" />
+        <circle cx="85.8" cy="100.8" r="1" fill="#FFFFFF" fill-opacity="0.85" />
+
+        <rect x="49.5" y="25.5" width="21" height="8.5" rx="4" fill="url(#vrAntennaGrad)" />
+        <rect x="58.2" y="13.5" width="3.6" height="13" rx="1.8" fill="url(#vrAntennaGrad)" />
+        <g class="vr-bot-antenna-tip">
+          <circle cx="60" cy="11.5" r="5" fill="url(#vrAntennaGrad)" />
+          <circle cx="58.2" cy="9.8" r="1.4" fill="#FFFFFF" fill-opacity="0.85" />
+        </g>
+        <path d="M64 27.6H67" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7" />
+
+        <path d="M18 62C18 42 32.5 31 60 31C87.5 31 102 42 102 62C102 74.5 92.5 80.5 76 80.5H44C27.5 80.5 18 74.5 18 62Z" fill="url(#vrHeadGrad)" />
+        <ellipse cx="83.5" cy="40.5" rx="5.2" ry="3.2" transform="rotate(34 83.5 40.5)" fill="#FFFFFF" fill-opacity="0.92" />
+        <circle cx="75.8" cy="36.2" r="1.5" fill="#FFFFFF" fill-opacity="0.9" />
+
+        <path d="M29 58.2C29 49.5 35.5 44.5 45 44.5H75C84.5 44.5 91 49.5 91 58.2C91 63.4 87.2 66.8 81 66.8H39C32.8 66.8 29 63.4 29 58.2Z" fill="url(#vrVisorGrad)" />
+        <path d="M74.5 47.2C80.5 47.8 85 50.5 86.8 54.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8" />
+
+        <g class="vr-bot-eyes">
+          <circle cx="46.5" cy="56" r="6.4" stroke="#FFFFFF" stroke-width="1.8" fill="#061422" />
+          <circle cx="47.2" cy="55.6" r="4.1" fill="#0B1E33" />
+          <circle cx="48.5" cy="54" r="1.9" fill="#FFFFFF" />
+          <circle cx="44.8" cy="57.8" r="0.85" fill="#FFFFFF" fill-opacity="0.9" />
+
+          <circle cx="73.5" cy="56" r="6.4" stroke="#FFFFFF" stroke-width="1.8" fill="#061422" />
+          <circle cx="72.8" cy="55.6" r="4.1" fill="#0B1E33" />
+          <circle cx="74.8" cy="54" r="1.9" fill="#FFFFFF" />
+          <circle cx="71.2" cy="57.8" r="0.85" fill="#FFFFFF" fill-opacity="0.9" />
+        </g>
+
+        <path d="M52.5 70.5C52.5 74.8 56 77.6 60 77.6C64 77.6 67.5 74.8 67.5 70.5C67.5 69.8 66.9 69.4 66.1 69.5L53.9 70.1C53 70.1 52.5 70.1 52.5 70.5Z" fill="#0C9E9E" fill-opacity="0.65" />
+        <path d="M53.2 70.6L66.8 69.9C66.5 71.7 65.4 72.7 63.6 72.9L55.6 73.1C54.1 73.1 53.3 72.2 53.2 70.6Z" fill="#FFFFFF" fill-opacity="0.95" />
+      </g>
     </svg>
-    <svg class="vr-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <line x1="18" y1="6" x2="6" y2="18"></line>
-      <line x1="6" y1="6" x2="18" y2="18"></line>
-    </svg>
+    <span class="vr-close-fab" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </span>
   `;
 
   const box = document.createElement("div");
