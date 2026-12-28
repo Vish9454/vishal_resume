@@ -3,28 +3,104 @@
 
   const style = document.createElement("style");
   style.textContent = `
+    @keyframes vrFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes vrWiggle {
+      0%, 70%, 100% { transform: rotate(0deg); }
+      78% { transform: rotate(-10deg); }
+      86% { transform: rotate(10deg); }
+      94% { transform: rotate(-5deg); }
+    }
+    @keyframes vrPulseRing {
+      0% { transform: scale(1); opacity: 0.78; }
+      100% { transform: scale(1.72); opacity: 0; }
+    }
+    @keyframes vrGlow {
+      0%, 100% { box-shadow: 0 8px 22px rgba(8, 145, 178, 0.42), 0 0 0 0 rgba(0, 180, 217, 0.35); }
+      50% { box-shadow: 0 14px 30px rgba(8, 145, 178, 0.58), 0 0 18px 2px rgba(0, 180, 217, 0.45); }
+    }
+    @keyframes vrDotBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.65; }
+      30% { transform: translateY(-2.8px); opacity: 1; }
+    }
     #vr-chat-btn {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #00B4D9, #0891B2);
+      background: linear-gradient(135deg, #00C6E6, #0891B2);
       color: #fff;
-      border: none;
-      box-shadow: 0 8px 24px rgba(8, 145, 178, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 24px rgba(8, 145, 178, 0.42);
       cursor: pointer;
       z-index: 99999;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: visible;
+      animation: vrFloat 2.4s ease-in-out infinite, vrGlow 2.4s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    #vr-chat-btn::before,
+    #vr-chat-btn::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      border: 2.5px solid #00B4D9;
+      pointer-events: none;
+      animation: vrPulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    #vr-chat-btn::after {
+      animation-delay: 1.1s;
     }
     #vr-chat-btn:hover {
-      transform: scale(1.06);
-      box-shadow: 0 10px 28px rgba(8, 145, 178, 0.48);
+      animation-play-state: paused;
+      transform: scale(1.09);
+      box-shadow: 0 12px 30px rgba(8, 145, 178, 0.58);
     }
+    #vr-chat-btn:active {
+      transform: scale(0.95);
+    }
+    #vr-chat-btn.vr-open {
+      animation: none;
+    }
+    #vr-chat-btn.vr-open::before,
+    #vr-chat-btn.vr-open::after {
+      animation: none;
+      opacity: 0;
+    }
+    #vr-chat-btn .vr-icon-chat,
+    #vr-chat-btn .vr-icon-close {
+      position: absolute;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    #vr-chat-btn:not(.vr-open) .vr-icon-chat {
+      animation: vrWiggle 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+    #vr-chat-btn .vr-icon-close {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.6);
+    }
+    #vr-chat-btn.vr-open .vr-icon-chat {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.6);
+    }
+    #vr-chat-btn.vr-open .vr-icon-close {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+    #vr-chat-btn .vr-dot {
+      transform-origin: center;
+      animation: vrDotBounce 1.2s ease-in-out infinite;
+    }
+    #vr-chat-btn .vr-dot-2 { animation-delay: 0.16s; }
+    #vr-chat-btn .vr-dot-3 { animation-delay: 0.32s; }
     #vr-chat-badge {
       position: fixed;
       bottom: 34px;
@@ -150,6 +226,20 @@
     @media (max-width: 480px) {
       #vr-chat-badge { display: none !important; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      #vr-chat-btn,
+      #vr-chat-btn::before,
+      #vr-chat-btn::after,
+      #vr-chat-btn .vr-icon-chat,
+      #vr-chat-btn .vr-dot {
+        animation: none !important;
+      }
+      #vr-chat-btn,
+      #vr-chat-btn .vr-icon-chat,
+      #vr-chat-btn .vr-icon-close {
+        transition: none !important;
+      }
+    }
     @media print {
       #vr-chat-btn, #vr-chat-badge, #vr-chat-box { display: none !important; }
     }
@@ -164,7 +254,19 @@
   btn.id = "vr-chat-btn";
   btn.type = "button";
   btn.setAttribute("aria-label", "Open Resume Chatbot");
-  btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`;
+  btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = `
+    <svg class="vr-icon-chat" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.2c0 4.1-3.8 7.3-8.5 7.3-1.1 0-2.2-.2-3.2-.5L5 20.5l1.1-3.4A6.9 6.9 0 0 1 4 12.2C4 8.1 7.8 4.8 12.5 4.8S21 8.1 21 12.2z"></path>
+      <circle class="vr-dot vr-dot-1" cx="8.6" cy="12.2" r="1.4" fill="currentColor" stroke="none"></circle>
+      <circle class="vr-dot vr-dot-2" cx="12.5" cy="12.2" r="1.4" fill="currentColor" stroke="none"></circle>
+      <circle class="vr-dot vr-dot-3" cx="16.4" cy="12.2" r="1.4" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <svg class="vr-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  `;
 
   const box = document.createElement("div");
   box.id = "vr-chat-box";
@@ -198,6 +300,9 @@
   function setOpen(open) {
     box.style.display = open ? "flex" : "none";
     badge.style.display = open ? "none" : "block";
+    btn.classList.toggle("vr-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close Resume Chatbot" : "Open Resume Chatbot");
     if (open) {
       inputEl.focus();
     }
