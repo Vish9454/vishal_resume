@@ -1,0 +1,111 @@
+{
+  "generatedFrom": "src/data/resumeData.ts",
+  "name": "Vishal Singh",
+  "role": "Senior Application Developer (Assistant Vice President)",
+  "company": "Citi Bank",
+  "experience": "10+ years",
+  "documents": [
+    {
+      "id": "profile",
+      "section": "Profile",
+      "title": "Profile & Summary — Vishal Singh",
+      "text": "Name: Vishal Singh\nCurrent Role: Senior Application Developer (Assistant Vice President) at Citi Bank\nLocation: Pune, Maharashtra, India\nExperience: 10+ years\nEmail: vish9454@gmail.com\nPhone: +91 9205725487\nLinkedIn: https://www.linkedin.com/in/vishal-singh-22011994/\nGitHub: https://github.com/Vish9454\nPortfolio: https://github.com/Vish9454/vishal_resume\n\nWorking as Senior Application Developer (Assistant Vice President) in Citi Bank. Professional with 10+ years of experience in Python, Django/Flask/FastAPI, PostgreSQL, APIs, Payment Gateways, AWS, Azure, Docker, Celery, Redis, Pytest, Linux, Kafka, Scripting, Hadoop/HDFS, Spark/PySpark, SQL, Hive, Impala, Networking. Obtained certificates for AI/ML and Pandas. Have briefly worked on ML/AI, LLM, Data Science, JavaScript, HTML/CSS.\nExperience in Migration, Research and Analysis, Requirement gathering, Product development, Dev testing and Production support, Backend Development using Open Source Technologies, Downstream/Upstream. Interested in Banking/Insurance/Medical/Teaching Domain Technology, Automation, Product and Research & Development.\n\nAreas of Focus: Backend Architecture (Python), Big Data & ETL Migrations, Distributed Systems & Messaging, Cloud Engineering (AWS & Azure), System Design (LLD / HLD), SOLID Principles & Design Patterns, Data Structures & Algorithms, Linux & Production Reliability."
+    },
+    {
+      "id": "exp-citi-bank",
+      "section": "Experience",
+      "title": "Experience: Citi Bank — Senior Application Developer (Assistant Vice President)",
+      "text": "Company: Citi Bank\nRole: Senior Application Developer (Assistant Vice President)\nPeriod: Jan 2026 – Present\nLocation: Pune, Maharashtra\nDomain: Global Liquidity Reporting System (GLRS)\nOverview: Leading legacy-to-modern platform migration from Scala to Python/PySpark within Citi’s Global Liquidity Reporting System.\nKey Achievements:\n- Architecting and migrating legacy Scala batch pipelines to modern Python/PySpark workflows for regulatory liquidity reporting.\n- Building and maintaining Big Data pipelines across Hadoop, Spark, PySpark, Kafka, HDFS, Hive, Impala, SQL, YAML, and Linux scripting.\n- Managing upstream and downstream data workflows delivering accurate, auditable reports for government regulatory submissions.\nTechnologies: Python, PySpark, Spark, Hadoop, HDFS, Kafka, Hive, Impala, Scala, SQL, YAML, Linux"
+    },
+    {
+      "id": "exp-publicis-sapient",
+      "section": "Experience",
+      "title": "Experience: Publicis Sapient — Senior Software Engineer",
+      "text": "Company: Publicis Sapient\nRole: Senior Software Engineer\nPeriod: July 2025 – Dec 2025\nLocation: Pune, Maharashtra\nDomain: RBC (Royal Bank of Canada) · CMDL Cloud Migration\nOverview: Contributed to CMDL application migration from on-premise infrastructure to cloud-based architecture for Royal Bank of Canada.\nKey Achievements:\n- Refactored core Python services for RBC by flattening nested UI logic and delegating complex UI flows to a dedicated API layer, improving performance and maintainability.\n- Streamlined Python application workflows during migration from on-premise infrastructure to a cloud-based architecture across AWS and Azure, enhancing scalability and resilience.\nTechnologies: Python, REST APIs, AWS, Azure, Cloud Migration, Refactoring"
+    },
+    {
+      "id": "exp-bank-of-america",
+      "section": "Experience",
+      "title": "Experience: Bank of America — Software Engineer 2B",
+      "text": "Company: Bank of America\nRole: Software Engineer 2B\nPeriod: Jan 2023 – July 2025\nLocation: Mumbai, Maharashtra\nDomain: Prime Brokerage · Uncleared Margin Rules (UMR)\nOverview: Built Python microservices, real-time trading workflows, and regulatory Initial Margin calculation pipelines within Prime Brokerage.\nKey Achievements:\n- Delivered regulatory-compliant Initial Margin (IM) calculations for Uncleared Margin Rules (UMR), processing CRIF data across live and hypothetical trade portfolios with strict data governance controls.\n- Designed trading workflow components interfacing with order management and pricing systems for real-time trade validations and T+1 reconciliation pipelines.\n- Built RESTful Python microservices supporting real-time coupon quoting and high-availability event distribution through AMPS publish/subscribe messaging.\n- Developed independent microservices using the Quartz (Athena) framework alongside BOB Jobs, Hugs Monitor, Sandra object-oriented database, Pandas DataFrames, and web visualization reports/KPI dashboards.\n- Improved code quality using QzFit (unit testing framework), managed team members, conducted technical sessions, and drove end-to-end SDLC delivery via Jira and CI/CD pipelines.\nTechnologies: Python, Quartz (Athena), AMPS, Sandra DB, Pandas, QzFit, BOB Jobs, Hugs Monitor, CI/CD, Jira, Agile"
+    },
+    {
+      "id": "exp-connectwise",
+      "section": "Experience",
+      "title": "Experience: ConnectWise — Software Engineer 2",
+      "text": "Company: ConnectWise\nRole: Software Engineer 2\nPeriod: Oct 2021 – Jan 2023\nLocation: Mumbai, Maharashtra\nDomain: BrightGauge Product Engineering\nOverview: Engineered integrations, asynchronous data sync pipelines, and PostgreSQL optimizations for the BrightGauge analytics platform.\nKey Achievements:\n- Optimized application code and improved performance by 10% using advanced Python OOP patterns (inheritance, context managers, generators/yields) with TDD via Pytest and Mocker.\n- Built new third-party product integrations for BrightGauge including SentinelOne and ITBoost.\n- Offloaded large-scale parallel data sync workloads to asynchronous Celery workers backed by Redis for fast read/write processing.\n- Designed scalable containerized microservices with Docker and YAML configuration management, resolving production issues across AWS (CloudWatch, EC2, S3, RDS reader/writer instances, Amazon Aurora), Sentry, and Datadog.\n- Engineered PostgreSQL features including Foreign Data Wrappers (FDW), Foreign Tables, Materialized Views, table partitioning, and PgBouncer connection pooling.\nTechnologies: Python, Celery, Redis, PostgreSQL, Amazon Aurora, PgBouncer, Docker, AWS, Pytest, Sentry, Datadog"
+    },
+    {
+      "id": "exp-algoworks",
+      "section": "Experience",
+      "title": "Experience: Algoworks — Software Engineer",
+      "text": "Company: Algoworks\nRole: Software Engineer\nPeriod: Nov 2020 – Oct 2021\nLocation: Noida, UP\nDomain: Backend APIs & SaaS Delivery\nOverview: Developed Django and FastAPI backend systems, payment gateway integrations, and cloud automation across multiple client platforms.\nKey Achievements:\n- Developed and maintained RESTful APIs using FastAPI, improving data retrieval performance by 40% alongside asynchronous background jobs for responsive user experiences.\n- Integrated Stripe for payment holds and recurring subscriptions, plus Google Play in-app purchases and cron-driven remote data synchronization.\n- Designed core Django data models, REST/SOAP integrations, Generic ViewSets, Generic Foreign Keys, JSON/Array fields, and migration squashing/reverts.\n- Optimized Django ORM query performance with indexing, pagination, filtering, SQL query logging, Django Debug Toolbar, and custom management commands.\n- Automated document uploads with AWS Boto3, notifications via SendGrid and PyFCM, messaging via Twilio, code quality tracking with Sonar, and server setup alongside DevOps.\n- Delivered client projects including Ryzemd, Crimpit, Addison, BrightGauge, FakeIT Photo, Food Installation App, and Pharmacy App.\nTechnologies: Python, FastAPI, Django, DRF, REST/SOAP, Stripe, AWS Boto3, SendGrid, Twilio, PyFCM, Sonar"
+    },
+    {
+      "id": "exp-ameyo",
+      "section": "Experience",
+      "title": "Experience: Ameyo Soft Solutions — Product Engineer",
+      "text": "Company: Ameyo Soft Solutions\nRole: Product Engineer\nPeriod: Nov 2018 – Nov 2020\nLocation: Gurugram, Haryana\nDomain: Python Scripting, Database Automation & Web\nOverview: Built server-side Python automation, multi-database reporting scripts, backup workflows, and responsive web interfaces.\nKey Achievements:\n- Developed server-side Python automation scripts with Pandas and Matplotlib for operational reporting, connecting concurrently across multiple databases via cron jobs and multithreading.\n- Automated code migrations, database schema creation, and backup/restoration workflows through scripted maintenance pipelines.\n- Managed source control workflows with Git (branching, merging, commit/merge reverts, stashing) and integrated with the GitHub REST API.\n- Built and maintained responsive company web interfaces with HTML, CSS, and modern ES6+ JavaScript, improving UI performance in collaboration with designers.\nTechnologies: Python, Pandas, Matplotlib, SQL, Cron, Threading, Git, JavaScript (ES6+), HTML/CSS"
+    },
+    {
+      "id": "skills-0",
+      "section": "Technical Skills",
+      "title": "Technical Skills: Languages & Querying",
+      "text": "Languages & Querying: Python, SQL, Scala (migration), JavaScript (ES6+), C, C++, HTML, CSS, YAML."
+    },
+    {
+      "id": "skills-1",
+      "section": "Technical Skills",
+      "title": "Technical Skills: Big Data & Messaging",
+      "text": "Big Data & Messaging: PySpark, Apache Spark, Hadoop, HDFS, Hive, Impala, Kafka, AMPS Pub/Sub, Pandas, Matplotlib."
+    },
+    {
+      "id": "skills-2",
+      "section": "Technical Skills",
+      "title": "Technical Skills: Backend & APIs",
+      "text": "Backend & APIs: FastAPI, Django, Django REST Framework, Flask, Celery, REST & SOAP APIs, Quartz (Athena), Microservices."
+    },
+    {
+      "id": "skills-3",
+      "section": "Technical Skills",
+      "title": "Technical Skills: Databases & Caching",
+      "text": "Databases & Caching: PostgreSQL (FDW, MVs, Partitioning), PgBouncer, Amazon Aurora, RDS, Redis, Sandra DB, RDBMS Design, pgAdmin."
+    },
+    {
+      "id": "skills-4",
+      "section": "Technical Skills",
+      "title": "Technical Skills: Cloud, DevOps & OS",
+      "text": "Cloud, DevOps & OS: AWS (EC2, S3, CloudWatch, RDS, Boto3), Azure, Docker, CI/CD, CircleCI, Git, GitLab, Bitbucket, Linux (Ubuntu, CentOS, RHEL, Fedora)."
+    },
+    {
+      "id": "skills-5",
+      "section": "Technical Skills",
+      "title": "Technical Skills: Testing, Observability & Platforms",
+      "text": "Testing, Observability & Platforms: Pytest, Mocker, TDD, QzFit, QzDev, Bob Monitor, Hugs Monitor, Sonar, Sentry, Datadog, Zabbix, Jira, Swagger, Postman, Stripe, SendGrid, Twilio, PyFCM, Salesforce, Zendesk, Zoho, LeadSquared."
+    },
+    {
+      "id": "learning-genai-llmops",
+      "section": "Learning & Future Skills",
+      "title": "Learning & Future Skills — GenAI & LLMOps",
+      "text": "End-to-End GenAI & LLMOps Architecture: Completed hands-on study of end-to-end GenAI & LLMOps architectures, covering retrieval pipelines (RAG, VectorDBs, Rerankers), agentic protocols (MCP, Agentic Memory), and production governance (LLM Gateways, Guardrails, Observability, Evals, and Red Teaming).\n\nProduction RAG & Agentic Chatbot (In Progress): Building an end-to-end RAG assistant with LangGraph, MCP, Qdrant, and FlashRank, backed by hands-on proficiency across LangChain, ChromaDB/FAISS, LLM Gateways (Portkey/TensorZero), Evals/Observability (RAGAS, DeepEval, LangSmith, Logfire), and AI Safety (NeMo Guardrails, Llama Guard, PyRIT, Garak)."
+    },
+    {
+      "id": "certifications",
+      "section": "Certifications",
+      "title": "Certifications (Priority Order)",
+      "text": "1. IBM Machine Learning Professional Certificate — Coursera / IBM (https://www.coursera.org/account/accomplishments/professional-cert/SCNAOVWX3LUK)\n2. Deep Learning ML — Coursera (https://coursera.org/share/3077a958b960370a52f1ca5926b2b74c)\n3. Pandas Learning Certification — Udemy (https://udemy-certificate.s3.amazonaws.com/pdf/UC-49f7178e-a219-45d4-a1dc-cecade9ead09.pdf)\n4. Python Certificate — Skillsoft (https://skillsoft.digitalbadges.skillsoft.com/faf82aa9-bf9a-4b9a-4b23-85c7-1d2c0952e4ae)\n5. Python Certificate — HackerRank (https://www.hackerrank.com/certificates/b9c679476df6)\n6. Problem Solving Certificate — HackerRank (https://www.hackerrank.com/certificates/cc2aeac4906a)"
+    },
+    {
+      "id": "education",
+      "section": "Education",
+      "title": "Education",
+      "text": "Bachelor of Technology (B.Tech) — JSS Academy of Technical Education, Noida, UP (2013 – 2017). UPTU / AKTU Board\nClass X & XII (ICSE / ISC Board) — Holy Cross School, Ballia, UP (2010 – 2012). Science (Class X) · PCM (Class XII)"
+    },
+    {
+      "id": "activities",
+      "section": "Activities",
+      "title": "Interests & Activities",
+      "text": "- Member of winning company cricket team\n- Member of company athletics team\n- Organizes team-building and technical knowledge-sharing sessions\n- Delivers internal presentations and speeches"
+    }
+  ]
+}

@@ -414,14 +414,19 @@
   const inputEl = document.getElementById("vr-chat-input");
   const sendBtn = document.getElementById("vr-chat-send");
 
-  function appendMsg(text, sender, modelTag) {
+  function appendMsg(text, sender, modelTag, sources) {
     const div = document.createElement("div");
     div.className = `vr-msg ${sender === "user" ? "vr-user" : "vr-bot"}`;
     div.textContent = text;
-    if (modelTag) {
+    if (modelTag || (Array.isArray(sources) && sources.length > 0)) {
       const meta = document.createElement("div");
       meta.className = "vr-meta";
-      meta.textContent = `Powered by ${modelTag}`;
+      const parts = [];
+      if (modelTag) parts.push(`Powered by ${modelTag}`);
+      if (Array.isArray(sources) && sources.length > 0) {
+        parts.push(`Sources: ${sources.join(" · ")}`);
+      }
+      meta.textContent = parts.join(" | ");
       div.appendChild(meta);
     }
     messagesEl.appendChild(div);
@@ -507,7 +512,8 @@
         appendMsg(
           (result && result.reply) || "No answer returned.",
           "bot",
-          (result && result.model) || "LangGraph RAG"
+          (result && result.model) || "LangGraph RAG",
+          result && result.sources
         );
       }
     } catch (err) {
