@@ -375,7 +375,7 @@
       <button id="vr-chat-close" type="button" aria-label="Close chat">&times;</button>
     </div>
     <div id="vr-chat-messages">
-      <div class="vr-msg vr-bot">Hi! Ask me anything about Vishal's GenAI &amp; LLMOps skills, RAG projects, or experience.</div>
+      <div class="vr-msg vr-bot">Hi! Ask me anything about Vishal's background, experience, skills, or projects.</div>
     </div>
     <div id="vr-chips">
       <button class="vr-chip" type="button" data-q="Summarize Vishal's GenAI & LLMOps stack">GenAI &amp; LLMOps Stack</button>
