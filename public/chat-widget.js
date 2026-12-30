@@ -162,16 +162,21 @@
       gap: 12px;
     }
     #vr-chat-header h4 { margin: 0; font-size: 15px; font-weight: 600; }
+    .vr-header-actions { display: flex; align-items: center; gap: 4px; }
+    #vr-chat-reset,
     #vr-chat-close {
       background: none;
       border: none;
       color: #cbd5e1;
-      font-size: 22px;
       line-height: 1;
-      padding: 4px;
+      padding: 4px 6px;
       cursor: pointer;
+      border-radius: 6px;
     }
-    #vr-chat-close:hover { color: #ffffff; }
+    #vr-chat-reset { font-size: 15px; }
+    #vr-chat-close { font-size: 22px; }
+    #vr-chat-reset:hover,
+    #vr-chat-close:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); }
     #vr-chat-messages {
       flex: 1;
       padding: 14px;
@@ -379,7 +384,10 @@
       <div>
         <h4>Vishal's Resume Assistant</h4>
       </div>
-      <button id="vr-chat-close" type="button" aria-label="Close chat">&times;</button>
+      <div class="vr-header-actions">
+        <button id="vr-chat-reset" type="button" title="New conversation" aria-label="Start new conversation">&#8635;</button>
+        <button id="vr-chat-close" type="button" aria-label="Close chat">&times;</button>
+      </div>
     </div>
     <div id="vr-chat-messages">
       <div class="vr-msg vr-bot">Hi! Ask me anything about Vishal's background, experience, skills, or projects.</div>
@@ -410,11 +418,40 @@
     }
   }
 
+  function createSessionId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return "vr-" + window.crypto.randomUUID();
+    }
+    return "vr-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+
+  let sessionId = "";
+  try {
+    sessionId = sessionStorage.getItem("vr_chat_session_id") || createSessionId();
+    sessionStorage.setItem("vr_chat_session_id", sessionId);
+  } catch {
+    sessionId = createSessionId();
+  }
+
   btn.addEventListener("click", () => {
     setOpen(box.style.display !== "flex");
   });
   document.getElementById("vr-chat-close").addEventListener("click", () => {
     setOpen(false);
+  });
+  document.getElementById("vr-chat-reset").addEventListener("click", () => {
+    sessionId = createSessionId();
+    try {
+      sessionStorage.setItem("vr_chat_session_id", sessionId);
+    } catch {
+      // ignore storage errors in restricted iframes
+    }
+    messagesEl.innerHTML = "";
+    const greeting = document.createElement("div");
+    greeting.className = "vr-msg vr-bot";
+    greeting.textContent = "Hi! Ask me anything about Vishal's background, experience, skills, or projects.";
+    messagesEl.appendChild(greeting);
+    inputEl.focus();
   });
 
   const messagesEl = document.getElementById("vr-chat-messages");
@@ -545,12 +582,23 @@
     const loadingEl = appendMsg("Searching resume & reranking...", "bot");
 
     try {
-      const endpoint = `${SPACE_URL}/gradio_api/call/chat`;
-      const postRes = await fetch(endpoint, {
+      const memEndpoint = `${SPACE_URL}/gradio_api/call/chat_memory`;
+      let endpoint = memEndpoint;
+      let postRes = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data: [trimmed] }),
+        body: JSON.stringify({ data: [trimmed, sessionId] }),
       });
+
+      // Fallback cleanly to stateless /chat if Space hasn't deployed Step 3 yet
+      if (postRes.status === 404) {
+        endpoint = `${SPACE_URL}/gradio_api/call/chat`;
+        postRes = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: [trimmed] }),
+        });
+      }
 
       if (!postRes.ok) {
         throw new Error(`HTTP ${postRes.status}`);
