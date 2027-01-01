@@ -68,6 +68,7 @@ export default function App() {
 
   const profileRows = [
     { label: 'Name', value: RESUME_PROFILE.name },
+    { label: 'Gender', value: RESUME_PROFILE.gender },
     { label: 'Experience', value: PRINT_OPTIONS.experienceLabel },
     { label: 'Company', value: `${RESUME_PROFILE.company}, Pune` },
     { label: 'Designation', value: RESUME_PROFILE.title },

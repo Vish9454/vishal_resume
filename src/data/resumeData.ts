@@ -52,6 +52,7 @@ export interface ExportOptions {
 
 export const RESUME_PROFILE = {
   name: 'Vishal Singh',
+  gender: 'Male',
   title: 'Senior Application Developer (Assistant Vice President)',
   company: 'Citi Bank',
   location: 'Pune, Maharashtra, India',
