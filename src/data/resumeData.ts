@@ -34,13 +34,6 @@ export interface CertificationItem {
   note?: string;
 }
 
-export interface SyncChangeItem {
-  area: string;
-  status: 'fixed' | 'synced' | 'verify';
-  summary: string;
-  detail: string;
-}
-
 export interface ExportOptions {
   includePhone: boolean;
   includeSchoolGrades: boolean;
@@ -65,7 +58,6 @@ export const RESUME_PROFILE = {
   mergedRepoUrl: 'https://github.com/Vish9454/vishal_resume',
   githubEditIndexUrl: 'https://github.com/Vish9454/resume/edit/master/index.html',
   linkedinUrl: 'https://www.linkedin.com/in/vishal-singh-22011994/',
-  pdfReferenceUrl: '/assets/aistudio/Vishal_Singh_latest_6536cb28.pdf',
   photoUrl: '/assets/vishal.jpg',
   githubPhotoPath: 'assets/img/about/vishal.jpg',
   summaryParagraphs: (expLabel: string) => [
@@ -326,48 +318,3 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
 
 export const GITHUB_SKILLSOFT_URL =
   'https://skillsoft.digitalbadges.skillsoft.com/168312f3-f828-4130-a5b6-a68a2777fcc2';
-
-export const SYNC_CHANGELOG: SyncChangeItem[] = [
-  {
-    area: 'Experience Content Sync',
-    status: 'synced',
-    summary: 'Pulled all richer PDF bullets onto the web version',
-    detail:
-      'Added Citi Bank GLRS/migration summary, Bank of America UMR/CRIF/Equity Swaps & real-time coupon quoting bullets, ConnectWise 10% optimization metric, Algoworks FastAPI 40% metric & projects, and Ameyo ES6+/UI bullets.',
-  },
-  {
-    area: 'ATS Technical Skills Matrix',
-    status: 'synced',
-    summary: 'Closed keyword gap across 6 categorized groups',
-    detail:
-      'Added PySpark, Spark, Hadoop, HDFS, Hive, Impala, Kafka, Scala, Azure, FastAPI, Django, Flask, PostgreSQL, Redis, Celery, Pytest, AMPS, Pandas, Stripe, Twilio, and SendGrid—and moved RDBMS out of Programming Languages.',
-  },
-  {
-    area: 'Broken Links & HTML Bugs',
-    status: 'fixed',
-    summary: 'Replaced legacy template & fixed test mailto',
-    detail:
-      'Removed the test mailto ("subject=Resume Tesing&body=Hi Vishal, It is Testing"), fixed all dead navbar anchors (#TechinalSkills, #home, etc.), removed duplicate conflicting jQuery loads (2.1.4 + jquery-min.js), removed duplicate Ameyo bullet, and added your GitHub profile link.',
-  },
-  {
-    area: 'Copy, Grammar & Privacy',
-    status: 'fixed',
-    summary: 'Corrected typos, tense, and removed sensitive fields',
-    detail:
-      'Fixed Arora → Amazon Aurora, TTD → TDD, Techinal → Technical, Agrregate → Aggregate, DeepLeraning → Deep Learning, ICSE → ISC for Class XII, API’s/UT’s/KPI’s plural apostrophes, and past-role "currently working on" phrases. Removed DOB, sex, and exact street/PIN address.',
-  },
-  {
-    area: 'Years of Experience',
-    status: 'synced',
-    summary: 'Set to 10+ years per your preference',
-    detail:
-      'Updated the summary, profile table, and metrics row to display 10+ years. You can still adjust between 10+, 9+, and 8+ inside Export options if needed.',
-  },
-  {
-    area: 'Skillsoft Badge & Algoworks Project',
-    status: 'verify',
-    summary: 'Two quick manual checks before committing',
-    detail:
-      'Confirm which Skillsoft Python badge URL is current (PDF: faf82aa9... vs GitHub: 168312f3...), and confirm whether listing BrightGauge under Algoworks was a prior client engagement (since BrightGauge is ConnectWise’s product).',
-  },
-];
