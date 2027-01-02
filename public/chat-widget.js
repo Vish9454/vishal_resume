@@ -204,7 +204,12 @@
     .vr-bot em { font-style: italic; color: #334155; }
     .vr-bot code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
     .vr-user { background: #0891B2; color: #ffffff; align-self: flex-end; }
-    .vr-meta { font-size: 10px; color: #64748b; margin-top: 8px; padding-top: 6px; border-top: 1px solid #f1f5f9; white-space: normal; }
+    .vr-meta { font-size: 10px; color: #64748b; margin-top: 8px; padding-top: 6px; border-top: 1px solid #f1f5f9; white-space: normal; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .vr-fb-group { display: inline-flex; align-items: center; gap: 4px; }
+    .vr-fb-btn { background: none; border: 1px solid transparent; border-radius: 5px; padding: 1px 5px; font-size: 11px; line-height: 1.2; cursor: pointer; opacity: 0.65; transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+    .vr-fb-btn:hover:not(:disabled) { opacity: 1; background: #f1f5f9; border-color: #cbd5e1; }
+    .vr-fb-btn:disabled { cursor: default; }
+    .vr-fb-btn.vr-fb-selected { opacity: 1; background: #ecfeff; border-color: #a5f3fc; }
     #vr-chips {
       display: flex;
       gap: 6px;
@@ -587,14 +592,57 @@
     };
   }
 
-  function updateBotBubble(el, bodyText, modelTag) {
+  function sendFeedback(query, answer, rating, modelTag) {
+    fetch(`${SPACE_URL}/gradio_api/call/feedback`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        data: [sessionId, String(query || ""), String(answer || ""), rating, String(modelTag || "unknown"), ""],
+      }),
+    }).catch(() => {
+      // fail silently if feedback endpoint isn't deployed yet
+    });
+  }
+
+  function updateBotBubble(el, bodyText, modelTag, queryText) {
     el.textContent = "";
     el.style.whiteSpace = "normal";
     renderSafeMarkdown(el, bodyText);
     if (modelTag) {
       const meta = document.createElement("div");
       meta.className = "vr-meta";
-      meta.textContent = `Powered by ${modelTag}`;
+      const label = document.createElement("span");
+      label.textContent = `Powered by ${modelTag}`;
+      meta.appendChild(label);
+
+      if (queryText) {
+        const group = document.createElement("span");
+        group.className = "vr-fb-group";
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "vr-fb-btn";
+        upBtn.title = "Helpful answer";
+        upBtn.setAttribute("aria-label", "Helpful answer");
+        upBtn.textContent = "👍";
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "vr-fb-btn";
+        downBtn.title = "Needs improvement";
+        downBtn.setAttribute("aria-label", "Needs improvement");
+        downBtn.textContent = "👎";
+
+        const submit = (rating, chosenBtn) => {
+          upBtn.disabled = true;
+          downBtn.disabled = true;
+          chosenBtn.classList.add("vr-fb-selected");
+          sendFeedback(queryText, bodyText, rating, modelTag);
+        };
+        upBtn.addEventListener("click", () => submit("up", upBtn));
+        downBtn.addEventListener("click", () => submit("down", downBtn));
+        group.appendChild(upBtn);
+        group.appendChild(downBtn);
+        meta.appendChild(group);
+      }
       el.appendChild(meta);
     }
     messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -729,18 +777,19 @@
         });
         const finalStr = typeof finalResult === "string" ? finalResult : (finalResult && finalResult.reply) || "";
         const { body, modelTag } = splitStreamFooter(finalStr);
-        updateBotBubble(botEl, body || "No answer returned.", modelTag || "LangGraph RAG");
+        updateBotBubble(botEl, body || "No answer returned.", modelTag || "LangGraph RAG", trimmed);
       } else {
         const sseText = await sseRes.text();
         const result = parseSseResult(sseText);
         if (typeof result === "string") {
           const { body, modelTag } = splitStreamFooter(result);
-          updateBotBubble(botEl, body, modelTag || "LangGraph RAG");
+          updateBotBubble(botEl, body, modelTag || "LangGraph RAG", trimmed);
         } else {
           updateBotBubble(
             botEl,
             (result && result.reply) || "No answer returned.",
-            (result && result.model) || "LangGraph RAG"
+            (result && result.model) || "LangGraph RAG",
+            trimmed
           );
         }
       }
