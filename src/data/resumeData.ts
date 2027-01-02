@@ -272,7 +272,7 @@ export const EDUCATION_LIST: EducationItem[] = [
     degree: 'Class X & XII (ICSE / ISC Board)',
     institution: 'Holy Cross School, Ballia, UP',
     period: '2010 – 2012',
-    detail: 'Science (Class X) · PCM (Class XII)',
+    detail: 'Science (Class X) · PCM and CS (Class XII)',
     isSchool: true,
   },
 ];
