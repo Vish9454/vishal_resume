@@ -572,6 +572,97 @@
     return Array.isArray(parsed) ? parsed[0] : parsed;
   }
 
+  function splitStreamFooter(rawText) {
+    const str = String(rawText || "");
+    const idx = str.lastIndexOf("\n\n*(Served via:");
+    if (idx === -1) {
+      return { body: str, modelTag: null };
+    }
+    const body = str.slice(0, idx).trimEnd();
+    const footer = str.slice(idx);
+    const modelMatch = footer.match(/Served via:\s*`([^`]+)`/);
+    return {
+      body,
+      modelTag: modelMatch ? modelMatch[1] : "LangGraph RAG",
+    };
+  }
+
+  function updateBotBubble(el, bodyText, modelTag) {
+    el.textContent = "";
+    el.style.whiteSpace = "normal";
+    renderSafeMarkdown(el, bodyText);
+    if (modelTag) {
+      const meta = document.createElement("div");
+      meta.className = "vr-meta";
+      meta.textContent = `Powered by ${modelTag}`;
+      el.appendChild(meta);
+    }
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  async function readSseStream(sseRes, onChunk) {
+    if (!sseRes.body || typeof sseRes.body.getReader !== "function") {
+      const fullText = await sseRes.text();
+      return parseSseResult(fullText);
+    }
+
+    const reader = sseRes.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let currentEvent = "";
+    let lastComplete = null;
+    let lastError = null;
+    let lastData = null;
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || "";
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          currentEvent = "";
+          continue;
+        }
+        if (line.startsWith("event:")) {
+          currentEvent = line.slice(6).trim();
+        } else if (line.startsWith("data:")) {
+          const data = line.slice(5).trim();
+          lastData = data;
+          if (currentEvent === "error") {
+            lastError = data;
+          } else if (currentEvent === "complete") {
+            lastComplete = data;
+          } else if (currentEvent === "generating") {
+            try {
+              const parsed = JSON.parse(data);
+              const val = Array.isArray(parsed) ? parsed[0] : parsed;
+              if (typeof val === "string" && onChunk) {
+                onChunk(val);
+              }
+            } catch {
+              // ignore partial/non-JSON heartbeat chunks
+            }
+          }
+        }
+      }
+    }
+
+    if (lastError && !lastComplete) {
+      throw new Error("Space returned an error: " + lastError);
+    }
+    const payload = lastComplete || lastData;
+    if (!payload) {
+      throw new Error("Empty stream response");
+    }
+    const parsed = JSON.parse(payload);
+    return Array.isArray(parsed) ? parsed[0] : parsed;
+  }
+
   async function sendMessage(query) {
     const trimmed = (query || "").trim();
     if (!trimmed) return;
@@ -579,20 +670,35 @@
     inputEl.value = "";
     sendBtn.disabled = true;
 
-    const loadingEl = appendMsg("Searching resume & reranking...", "bot");
+    const botEl = appendMsg("Searching resume & reranking...", "bot");
 
     try {
+      const streamEndpoint = `${SPACE_URL}/gradio_api/call/chat_stream`;
       const memEndpoint = `${SPACE_URL}/gradio_api/call/chat_memory`;
-      let endpoint = memEndpoint;
+      let endpoint = streamEndpoint;
+      let isStreamingEndpoint = true;
+
       let postRes = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data: [trimmed, sessionId] }),
       });
 
-      // Fallback cleanly to stateless /chat if Space hasn't deployed Step 3 yet
+      // Fallback cleanly to /chat_memory if /chat_stream isn't deployed yet
+      if (postRes.status === 404) {
+        endpoint = memEndpoint;
+        isStreamingEndpoint = false;
+        postRes = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: [trimmed, sessionId] }),
+        });
+      }
+
+      // Legacy fallback to stateless /chat
       if (postRes.status === 404) {
         endpoint = `${SPACE_URL}/gradio_api/call/chat`;
+        isStreamingEndpoint = false;
         postRes = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -613,21 +719,33 @@
       if (!sseRes.ok) {
         throw new Error(`Stream HTTP ${sseRes.status}`);
       }
-      const sseText = await sseRes.text();
-      const result = parseSseResult(sseText);
 
-      loadingEl.remove();
-      if (typeof result === "string") {
-        appendMsg(result, "bot", "LangGraph RAG");
+      if (isStreamingEndpoint) {
+        const finalResult = await readSseStream(sseRes, (partialText) => {
+          const { body } = splitStreamFooter(partialText);
+          if (body) {
+            updateBotBubble(botEl, body, null);
+          }
+        });
+        const finalStr = typeof finalResult === "string" ? finalResult : (finalResult && finalResult.reply) || "";
+        const { body, modelTag } = splitStreamFooter(finalStr);
+        updateBotBubble(botEl, body || "No answer returned.", modelTag || "LangGraph RAG");
       } else {
-        appendMsg(
-          (result && result.reply) || "No answer returned.",
-          "bot",
-          (result && result.model) || "LangGraph RAG"
-        );
+        const sseText = await sseRes.text();
+        const result = parseSseResult(sseText);
+        if (typeof result === "string") {
+          const { body, modelTag } = splitStreamFooter(result);
+          updateBotBubble(botEl, body, modelTag || "LangGraph RAG");
+        } else {
+          updateBotBubble(
+            botEl,
+            (result && result.reply) || "No answer returned.",
+            (result && result.model) || "LangGraph RAG"
+          );
+        }
       }
     } catch (err) {
-      loadingEl.textContent =
+      botEl.textContent =
         "Error: " + (err && err.message ? err.message : err) + ". Wait 15s and retry if the Space was waking up.";
       console.error("Resume Chatbot Error:", err);
     } finally {
