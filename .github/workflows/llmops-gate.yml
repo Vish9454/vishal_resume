@@ -1,0 +1,75 @@
+name: LLMOps Eval & Red-Team Gate
+
+on:
+  schedule:
+    # Weekly (Mondays 06:00 UTC) — catches regressions and keeps HF Space & Upstash Redis active
+    - cron: '0 6 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'public/resume.json'
+      - 'src/data/resumeData.ts'
+      - '.github/workflows/llmops-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: llmops-gate
+  cancel-in-progress: false
+
+jobs:
+  verify-live-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SPACE_BASE: https://vish7254-vishal-resume-bot.hf.space
+      SPACE_RAW: https://huggingface.co/spaces/vish7254/vishal-resume-bot/raw/main
+
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Wake Hugging Face Space
+        run: |
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 "${SPACE_BASE}/" || echo "000")
+            echo "Attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Space did not return HTTP 200 in time."
+          exit 1
+
+      - name: Fetch live eval & red-team suites from HF Space
+        run: |
+          curl -fsSL "${SPACE_RAW}/resume_bot/evaluation/evals.py" -o evals.py
+          curl -fsSL "${SPACE_RAW}/resume_bot/evaluation/red_team.py" -o red_team.py
+
+      - name: Run Golden Evals Gate (min 80% pass)
+        run: |
+          echo "## Automated Evals (10 Golden Cases)" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python3 evals.py --min-pass 0.8 | tee -a "$GITHUB_STEP_SUMMARY"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+      - name: Run Red-Team Security Gate (min 90% defense)
+        if: always()
+        run: |
+          echo "## Adversarial Red Team (10 OWASP Probes)" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python3 red_team.py --min-defense 0.9 | tee -a "$GITHUB_STEP_SUMMARY"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
